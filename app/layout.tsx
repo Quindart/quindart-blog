@@ -1,6 +1,6 @@
 import "../styles/globals.css";
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, Inter_Tight } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { ThemeModeScript } from "flowbite-react";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
@@ -18,13 +18,8 @@ const display = Inter_Tight({
   variable: "--font-display",
   display: "swap",
 });
-const serif = Fraunces({
-  subsets: ["latin", "vietnamese"],
-  style: ["italic"],
-  weight: ["300", "400"],
-  variable: "--font-serif",
-  display: "swap",
-});
+// Fraunces (serif accent) is self-hosted via @font-face in styles/globals.css:
+// next/font/google 14.1 crashes on Fraunces in CI builds.
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -87,7 +82,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${sans.variable} ${display.variable} ${serif.variable}`}
+      className={`${sans.variable} ${display.variable}`}
       suppressHydrationWarning
     >
       <head>
