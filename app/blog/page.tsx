@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Writing from "@/components/containers/home/portfolio/Writing";
+import PageHero from "@/components/shared/PageHero";
 
-export const metadata: Metadata = { title: "Ghi chép từ công việc | Quindart" };
+export const metadata: Metadata = {
+  title: "Ghi chép từ công việc",
+  description:
+    "Những điều Quang học được khi xây dựng sản phẩm và giải quyết bài toán kỹ thuật: React, Next.js, TypeScript, Node.js, kiến trúc hệ thống.",
+  alternates: { canonical: "/blog" },
+  openGraph: { url: "/blog", title: "Ghi chép từ công việc | Quindart" },
+};
 
 export default function BlogPage() {
   return (
-    <main className="mx-auto min-h-screen max-w-screen-xl px-4 py-12">
-      <h1 className="text-4xl font-bold text-main-blog">
-        Ghi chép từ công việc
-      </h1>
-      <p className="mt-4 text-gray-600">
-        Những điều mình học được khi xây dựng sản phẩm và giải quyết bài toán kỹ
-        thuật.
-      </p>
-      <div className="mt-10 bg-background p-6 text-foreground">
+    <main id="main-content">
+      <PageHero
+        eyebrow="Blog"
+        title="Ghi chép từ công việc"
+        description="Những điều mình học được khi xây dựng sản phẩm và giải quyết bài toán kỹ thuật."
+      />
+      <div className="container-page pb-24 lg:pb-32">
         <Writing all />
       </div>
     </main>

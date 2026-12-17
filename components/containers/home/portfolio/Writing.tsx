@@ -1,11 +1,121 @@
-/* eslint-disable tailwindcss/no-custom-classname */
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import useBlog from "@/hooks/useBlog";
+import { cn } from "@/lib/utils";
+import type { Post } from "@/types/Blog";
+
+const formatDate = (value?: string) => {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleDateString("vi-VN", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+};
+
+function PostRow({ post, index }: { post: Post; index: number }) {
+  const date = formatDate(post.createdAt);
+  return (
+    <Link
+      href={`/blog/${encodeURIComponent(post.slug)}`}
+      className="group grid grid-cols-[5.5rem_1fr] items-center gap-4 rounded-2xl border-t border-neutral-200 p-3 transition-[background-color,box-shadow] duration-300 ease-out-expo hover:bg-white hover:shadow-[0_20px_50px_-30px_rgba(0,0,0,0.35)] sm:grid-cols-[2.5rem_9rem_1fr_2.75rem] sm:gap-6 sm:p-5"
+    >
+      <span className="accent-serif hidden text-lg text-neutral-400 sm:block">
+        {String(index).padStart(2, "0")}
+      </span>
+      <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-neutral-200">
+        <Image
+          src={post.featuredImage || "/assets/blogs/default.webp"}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 88px, 144px"
+          className="object-cover grayscale-[40%] transition duration-500 ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
+        />
+      </span>
+      <div className="min-w-0">
+        <p className="flex flex-wrap items-center gap-x-3 text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+          <span>{post.category?.name || "Ghi chép kỹ thuật"}</span>
+          {date && (
+            <>
+              <span className="size-1 rounded-full bg-neutral-300" />
+              <time dateTime={post.createdAt}>{date}</time>
+            </>
+          )}
+        </p>
+        <h3 className="display mt-2 text-lg font-semibold text-neutral-950 sm:text-2xl">
+          {post.title}
+        </h3>
+        {post.excerpt && (
+          <p className="mt-2 line-clamp-2 text-sm leading-6 text-neutral-500">
+            {post.excerpt}
+          </p>
+        )}
+      </div>
+      <span
+        aria-hidden="true"
+        className="hidden size-11 place-items-center rounded-full border border-neutral-200 text-neutral-950 transition-[transform,background-color,color,border-color] duration-300 ease-out-expo group-hover:rotate-45 group-hover:border-neutral-950 group-hover:bg-neutral-950 group-hover:text-white sm:grid"
+      >
+        <ArrowUpRight size={18} />
+      </span>
+    </Link>
+  );
+}
+
+function PostCard({ post }: { post: Post }) {
+  const date = formatDate(post.createdAt);
+  return (
+    <Link
+      href={`/blog/${encodeURIComponent(post.slug)}`}
+      className="card-lift group flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-white"
+    >
+      <span className="shine relative block aspect-[16/10] overflow-hidden bg-neutral-100">
+        <Image
+          src={post.featuredImage || "/assets/blogs/default.webp"}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 400px"
+          className="object-cover grayscale-[40%] transition duration-500 ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
+        />
+      </span>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="flex flex-wrap items-center gap-x-3 text-[11px] uppercase tracking-[0.16em] text-neutral-500">
+          <span>{post.category?.name || "Ghi chép kỹ thuật"}</span>
+          {date && (
+            <>
+              <span className="size-1 rounded-full bg-neutral-300" />
+              <time dateTime={post.createdAt}>{date}</time>
+            </>
+          )}
+        </p>
+        <h2 className="display mt-3 text-xl font-semibold text-neutral-950">
+          {post.title}
+        </h2>
+        {post.excerpt && (
+          <p className="mt-3 line-clamp-3 text-sm leading-6 text-neutral-500">
+            {post.excerpt}
+          </p>
+        )}
+        <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-medium text-neutral-950">
+          Đọc bài viết
+          <ArrowRight
+            size={16}
+            aria-hidden="true"
+            className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
+          />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+const pagerButton =
+  "inline-flex items-center gap-2 rounded-full border border-neutral-300 px-4 py-2 text-sm transition-colors duration-300 hover:border-neutral-950 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-neutral-300";
 
 export default function Writing({ all = false }: { all?: boolean }) {
   const { blogs, loading, error, fetchBlogs } = useBlog();
@@ -18,84 +128,74 @@ export default function Writing({ all = false }: { all?: boolean }) {
   useEffect(() => {
     if (page > pageCount) setPage(pageCount);
   }, [page, pageCount]);
+
   if (loading)
     return (
-      <p
-        className="border-t border-gray-200 py-8 text-sm text-gray-500"
+      <div
         role="status"
+        aria-label="Đang mở sổ ghi chép…"
+        className="space-y-3"
       >
-        Đang mở sổ ghi chép…
-      </p>
+        {Array.from({ length: all ? 3 : 3 }, (_, i) => (
+          <div
+            key={i}
+            className="h-28 animate-pulse rounded-2xl bg-neutral-200/60"
+          />
+        ))}
+        <span className="sr-only">Đang mở sổ ghi chép…</span>
+      </div>
     );
   if (error)
     return (
-      <div className="border-t border-gray-200 py-8 text-sm text-gray-500">
+      <div className="rounded-3xl border border-dashed border-neutral-300 p-10 text-center text-sm text-neutral-500">
         <p>Chưa thể tải bài viết lúc này.</p>
         <button
+          type="button"
           onClick={() => void fetchBlogs()}
-          className="mt-3 inline-flex items-center gap-2 rounded-md border border-gray-300 px-3 py-2 text-gray-900 transition hover:border-main-blog hover:text-main-blog"
+          className="btn btn-ghost mt-5 px-5 py-2.5"
         >
-          Thử lại <ArrowUpRight size={16} />
+          Thử lại <RotateCw size={15} aria-hidden="true" />
         </button>
       </div>
     );
   if (!posts.length)
     return (
-      <p className="border-t border-gray-200 py-8 text-sm text-gray-500">
+      <p className="rounded-3xl border border-dashed border-neutral-300 p-10 text-center text-sm text-neutral-500">
         Những ghi chép mới đang được chuẩn bị. Hẹn gặp bạn ở bài viết tiếp theo.
       </p>
     );
+
   return (
     <div>
-      {posts.map((post, index) => (
-        <Link
-          href={`/blog/${encodeURIComponent(post.slug)}`}
-          key={post.id}
-          className="group grid grid-cols-[2rem_5rem_1fr_1.25rem] items-center gap-3 border-t border-gray-200 py-6 sm:grid-cols-[3rem_7rem_1fr_1.5rem] sm:gap-5"
-        >
-          <span className="font-serif text-sm italic text-primary">
-            {String((page - 1) * pageSize + index + 1).padStart(2, "0")}
-          </span>
-          <span className="relative h-14 w-20 overflow-hidden rounded-md bg-muted sm:h-16 sm:w-28">
-            <Image
-              src={post.featuredImage || "/assets/blogs/default.webp"}
-              alt={post.title}
-              fill
-              sizes="(max-width: 640px) 80px, 112px"
-              className="object-cover transition duration-500 group-hover:scale-105"
+      {all ? (
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
+        </div>
+      ) : (
+        <div className="-mx-3 sm:-mx-5">
+          {posts.map((post, index) => (
+            <PostRow
+              key={post.id}
+              post={post}
+              index={(page - 1) * pageSize + index + 1}
             />
-          </span>
-          <div>
-            <span className="text-[10px] uppercase tracking-[0.15em] text-primary">
-              {post.category?.name || "Ghi chép kỹ thuật"}
-            </span>
-            <h3 className="mt-1 text-lg font-medium tracking-tight transition-colors group-hover:text-primary sm:text-xl">
-              {post.title}
-            </h3>
-            {post.excerpt && (
-              <p className="mt-2 line-clamp-2 text-xs leading-6 text-gray-500">
-                {post.excerpt}
-              </p>
-            )}
-          </div>
-          <ArrowUpRight
-            aria-hidden="true"
-            className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-          />
-        </Link>
-      ))}
+          ))}
+        </div>
+      )}
       {pageCount > 1 && (
         <nav
-          className="flex items-center justify-between border-t border-gray-200 pt-5"
+          className="mt-10 flex items-center justify-between gap-4 border-t border-neutral-200 pt-6"
           aria-label="Phân trang bài viết"
         >
           <button
             type="button"
             onClick={() => setPage((current) => Math.max(1, current - 1))}
             disabled={page === 1}
-            className="rounded-md border border-gray-300 px-3 py-2 text-xs transition hover:border-main-blog hover:text-main-blog disabled:cursor-not-allowed disabled:opacity-40"
+            className={pagerButton}
           >
-            Trước
+            <ArrowLeft size={15} aria-hidden="true" /> Trước
           </button>
           <div className="flex items-center gap-2">
             {Array.from({ length: pageCount }, (_, index) => index + 1).map(
@@ -106,7 +206,12 @@ export default function Writing({ all = false }: { all?: boolean }) {
                   onClick={() => setPage(pageNumber)}
                   aria-label={`Đến trang ${pageNumber}`}
                   aria-current={page === pageNumber ? "page" : undefined}
-                  className={`grid size-8 place-items-center rounded-md text-xs transition ${page === pageNumber ? "bg-primary text-primary-foreground" : "border border-gray-200 hover:border-main-blog hover:text-main-blog"}`}
+                  className={cn(
+                    "grid size-9 place-items-center rounded-full text-sm tabular-nums transition-colors duration-300",
+                    page === pageNumber
+                      ? "bg-neutral-950 text-white"
+                      : "text-neutral-600 hover:bg-neutral-200",
+                  )}
                 >
                   {pageNumber}
                 </button>
@@ -119,9 +224,9 @@ export default function Writing({ all = false }: { all?: boolean }) {
               setPage((current) => Math.min(pageCount, current + 1))
             }
             disabled={page === pageCount}
-            className="rounded-md border border-gray-300 px-3 py-2 text-xs transition hover:border-main-blog hover:text-main-blog disabled:cursor-not-allowed disabled:opacity-40"
+            className={pagerButton}
           >
-            Sau
+            Sau <ArrowRight size={15} aria-hidden="true" />
           </button>
         </nav>
       )}

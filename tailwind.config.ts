@@ -4,9 +4,9 @@ import type { Config } from "tailwindcss";
 const config: Config = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{js,ts,jsx,tsx}',
-    './components/**/*.{js,ts,jsx,tsx}',
-    './app/**/*.{js,ts,jsx,tsx}',
+    "./pages/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",
     flowbite.content(),
   ],
   theme: {
@@ -18,8 +18,16 @@ const config: Config = {
       "2xl": "1536px",
     },
     fontFamily: {
-      body: ["Poppins", "ui-sans-serif", "system-ui"],
-      sans: ["Poppins", "ui-sans-serif", "system-ui"],
+      body: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+      display: [
+        "var(--font-display)",
+        "var(--font-sans)",
+        "ui-sans-serif",
+        "system-ui",
+      ],
+      serif: ["var(--font-serif)", "Georgia", "serif"],
+      mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
     },
     spacing: {
       "0": "0",
@@ -64,7 +72,7 @@ const config: Config = {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
         },
-        "main-blog": "#203656",
+        "main-blog": "#0a0a0a",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -104,7 +112,13 @@ const config: Config = {
       },
       backgroundImage: {
         secondary:
-          "linear-gradient(to right, #fe4f70 0%, #ffa387 51%, #fe4f70 100%)",
+          "linear-gradient(to right, #0a0a0a 0%, #525252 51%, #0a0a0a 100%)",
+      },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
+      transitionDuration: {
+        DEFAULT: "300ms",
       },
       borderRadius: {
         lg: "var(--radius)",
