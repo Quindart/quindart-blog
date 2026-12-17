@@ -5,6 +5,7 @@ import { ThemeModeScript } from "flowbite-react";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import MainBottomNavigation from "@/components/shared/MainBottomNavigation";
+import PostHogProvider from "@/components/providers/PostHogProvider";
 import { siteConfig } from "@/lib/site";
 
 const sans = Inter({
@@ -95,6 +96,7 @@ export default function RootLayout({
         <ThemeModeScript />
       </head>
       <body className="min-h-screen pb-24 sm:pb-0">
+        <PostHogProvider />
         <Header />
         {children}
         <Footer />
