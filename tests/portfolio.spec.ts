@@ -12,7 +12,7 @@ test("landing remains usable when writing fails, with working section navigation
   );
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Chỉn chu",
+    "Từ dòng code",
   );
   await expect(
     page.getByText("Software Engineer.", { exact: true }),

@@ -1,20 +1,82 @@
-/* eslint-disable @next/next/no-document-import-in-page */
 import "../styles/globals.css";
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter, Inter_Tight } from "next/font/google";
 import { ThemeModeScript } from "flowbite-react";
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import MainBottomNavigation from "@/components/shared/MainBottomNavigation";
-const inter = Inter({ subsets: ["latin"] });
+import { siteConfig } from "@/lib/site";
+
+const sans = Inter({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  display: "swap",
+});
+const display = Inter_Tight({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+const serif = Fraunces({
+  subsets: ["latin", "vietnamese"],
+  style: ["italic"],
+  weight: ["300", "400"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "Quindart portfolio",
-  description:
-    "Liên hệ ngay để hợp tác phát triển sản phẩm công nghệ chất lượng",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.author, url: siteConfig.linkedin }],
+  creator: siteConfig.author,
+  publisher: siteConfig.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    url: "/",
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: "/assets/images/logo.png",
+    apple: "/assets/images/logo.png",
   },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export default function RootLayout({
@@ -23,29 +85,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi">
-      <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <link rel="preconnect" href="https://fonts.google.com" />
-      <link rel="preconnect" href="https://cloudinary.com" />
+    <html
+      lang="vi"
+      className={`${sans.variable} ${display.variable} ${serif.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <ThemeModeScript />
-      </head>
-      <body className={`${inter.className} mb-10 h-full min-h-screen`}>
+        {/* Enables scroll-reveal styles only when JS runs, so content never stays hidden. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `
-              function loadCSS(href) {
-                const link = document.createElement('link');
-                link.rel = 'preload';
-                link.href = href;
-                document.head.appendChild(link);
-              }
-              window.addEventListener('load', () => {
-                loadCSS('/non-critical.css');
-              });
-            `,
+            __html: "document.documentElement.classList.add('js')",
           }}
         />
+        <ThemeModeScript />
+      </head>
+      <body className="min-h-screen pb-24 sm:pb-0">
         <Header />
         {children}
         <Footer />
