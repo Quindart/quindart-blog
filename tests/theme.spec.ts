@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { THEMES } from '../lib/theme';
 
 // Seeded by scripts/seed-test-user.js. The theme is stored in the shared database,
 // so every test that changes it puts monochrome back afterwards.
@@ -53,6 +54,30 @@ test.describe('Site theme', () => {
     expect(await brightness('#work-title', 'color')).toBeGreaterThan(200);
     expect(await color('#hero-title', 'color')).toBe(heroTitleInMonochrome);
     expect(await brightness('footer', 'backgroundColor')).toBeLessThan(30);
+  });
+
+  test('every theme in lib/theme.ts has its own palette in the CSS', async ({ page }) => {
+    await page.goto('/');
+    const palettes = await page.evaluate((ids) => {
+      const swatch = (themeEl: HTMLElement, variable: string) => {
+        const el = document.createElement('div');
+        el.style.background = `hsl(var(--${variable}))`;
+        themeEl.append(el);
+        return getComputedStyle(el).backgroundColor;
+      };
+      return ids.map((id) => {
+        const themeEl = document.createElement('div');
+        themeEl.dataset.theme = id;
+        document.body.append(themeEl);
+        return [id, ['white', 'neutral-500', 'neutral-950'].map((v) => swatch(themeEl, v)).join(' ')];
+      });
+    }, THEMES.map((theme) => theme.id));
+
+    for (const [id, colors] of palettes) {
+      // An undefined variable makes the color invalid, which computes to transparent.
+      expect(colors, id).not.toContain('rgba(0, 0, 0, 0)');
+    }
+    expect(new Set(palettes.map(([, colors]) => colors)).size).toBe(THEMES.length);
   });
 
   test('only a signed-in admin can change the theme, and only to a known theme', async ({ page }) => {
