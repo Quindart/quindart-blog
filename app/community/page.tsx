@@ -103,7 +103,7 @@ export default function CommunityPage() {
         </Reveal>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-neutral-950 py-24 text-white lg:py-32">
+      <section className="surface-dark relative isolate overflow-hidden bg-neutral-950 py-24 text-white lg:py-32">
         <div className="grid-backdrop-dark pointer-events-none absolute inset-0 -z-10" />
         <Bubbles tone="light" className="-z-10 opacity-60" />
         <div className="container-page">

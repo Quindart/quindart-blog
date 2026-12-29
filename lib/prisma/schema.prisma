@@ -77,3 +77,9 @@ model SEO {
   updatedAt      DateTime @updatedAt
 }
 
+// Single row (id 1) holding site-wide settings chosen in the admin.
+model SiteSetting {
+  id        Int      @id @default(1)
+  theme     String   @default("monochrome")
+  updatedAt DateTime @updatedAt
+}

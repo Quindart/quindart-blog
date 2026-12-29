@@ -6,7 +6,7 @@ const PATH =
   "M0 60 C 150 20 300 20 450 60 S 750 100 900 60 S 1200 20 1350 60 S 1650 100 1800 60 V120 H0 Z";
 
 export default function Wave({
-  fill = "#ffffff",
+  fill = "hsl(var(--page-white))",
   className,
   flip = false,
 }: {

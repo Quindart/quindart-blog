@@ -29,10 +29,10 @@ export default function AdminLogin() {
       <form onSubmit={handleSubmit} className="p-6 rounded shadow-md w-full max-w-sm bg-white">
         <h2 className="text-xl mb-4">Admin Login</h2>
         {error && <div className="text-red-600 mb-2">{error}</div>}
-        <label className="block mb-2">Email</label>
-        <input className="w-full mb-3 border p-2" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <label className="block mb-2">Password</label>
-        <input type="password" className="w-full mb-3 border p-2" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <label htmlFor="email" className="block mb-2">Email</label>
+        <input id="email" type="text" autoComplete="email" className="w-full mb-3 border p-2" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <label htmlFor="password" className="block mb-2">Password</label>
+        <input id="password" type="password" autoComplete="current-password" className="w-full mb-3 border p-2" value={password} onChange={(e) => setPassword(e.target.value)} />
         <button className="w-full bg-blue-600 text-white py-2 rounded">Sign in</button>
       </form>
     </div>

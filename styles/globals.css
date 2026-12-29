@@ -119,6 +119,182 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Site themes, picked in /admin/dashboard/theme. tailwind.config.ts   */
+/* maps neutral, gray, slate, white and black to these variables.      */
+/* .surface-dark marks sections that are dark by design. Dark themes   */
+/* keep their light palette inside them, so they stay dark while every */
+/* light section turns dark around them.                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  :root,
+  [data-theme="monochrome"],
+  [data-theme="dark"] .surface-dark,
+  [data-theme="dark"] .article-content pre {
+    --white: 0 0% 100%;
+    --black: 0 0% 0%;
+    --neutral-50: 0 0% 98%;
+    --neutral-100: 0 0% 96.1%;
+    --neutral-200: 0 0% 89.8%;
+    --neutral-300: 0 0% 83.1%;
+    --neutral-400: 0 0% 63.9%;
+    --neutral-500: 0 0% 45.1%;
+    --neutral-600: 0 0% 32.2%;
+    --neutral-700: 0 0% 25.1%;
+    --neutral-800: 0 0% 14.9%;
+    --neutral-900: 0 0% 9%;
+    --neutral-950: 0 0% 3.9%;
+  }
+  [data-theme="warm"] {
+    --white: 40 33% 98%;
+    --black: 20 14.3% 4.1%;
+    --neutral-50: 60 9.1% 97.8%;
+    --neutral-100: 60 4.8% 95.9%;
+    --neutral-200: 20 5.9% 90%;
+    --neutral-300: 24 5.7% 82.9%;
+    --neutral-400: 24 5.4% 63.9%;
+    --neutral-500: 25 5.3% 44.7%;
+    --neutral-600: 33.3 5.5% 32.4%;
+    --neutral-700: 30 6.3% 25.1%;
+    --neutral-800: 12 6.5% 15.1%;
+    --neutral-900: 24 9.8% 10%;
+    --neutral-950: 20 14.3% 4.1%;
+  }
+  [data-theme="cool"] {
+    --white: 0 0% 100%;
+    --black: 222.2 84% 4.9%;
+    --neutral-50: 210 40% 98%;
+    --neutral-100: 210 40% 96.1%;
+    --neutral-200: 214.3 31.8% 91.4%;
+    --neutral-300: 212.7 26.8% 83.9%;
+    --neutral-400: 215 20.2% 65.1%;
+    --neutral-500: 215.4 16.3% 46.9%;
+    --neutral-600: 215.3 19.3% 34.5%;
+    --neutral-700: 215.3 25% 26.7%;
+    --neutral-800: 217.2 32.6% 17.5%;
+    --neutral-900: 222.2 47.4% 11.2%;
+    --neutral-950: 222.2 84% 4.9%;
+  }
+  /* Color themes set only a hue (--h) and a saturation (--sat). The light
+     ramp keeps the neutral lightness steps but deepens 800 to 950, so dark
+     sections and buttons show the color. */
+  [data-theme="ocean"],
+  [data-theme="forest"],
+  [data-theme="rose"],
+  [data-theme="sunset"],
+  [data-theme="lavender"],
+  [data-theme="teal"],
+  [data-theme="midnight"] .surface-dark,
+  [data-theme="aubergine"] .surface-dark,
+  [data-theme="midnight"] .article-content pre,
+  [data-theme="aubergine"] .article-content pre {
+    --white: var(--h) calc(var(--sat) * 0.25%) 99%;
+    --neutral-50: var(--h) calc(var(--sat) * 0.45%) 98%;
+    --neutral-100: var(--h) calc(var(--sat) * 0.45%) 96%;
+    --neutral-200: var(--h) calc(var(--sat) * 0.4%) 90%;
+    --neutral-300: var(--h) calc(var(--sat) * 0.35%) 83%;
+    --neutral-400: var(--h) calc(var(--sat) * 0.3%) 64%;
+    --neutral-500: var(--h) calc(var(--sat) * 0.3%) 45%;
+    --neutral-600: var(--h) calc(var(--sat) * 0.35%) 33%;
+    --neutral-700: var(--h) calc(var(--sat) * 0.45%) 25%;
+    --neutral-800: var(--h) calc(var(--sat) * 0.55%) 16%;
+    --neutral-900: var(--h) calc(var(--sat) * 0.65%) 12%;
+    --neutral-950: var(--h) calc(var(--sat) * 0.75%) 8%;
+    --black: var(--h) calc(var(--sat) * 0.8%) 4%;
+  }
+  /* Dark themes: the light half of the scale turns dark and the dark half
+     turns light, so text stays readable. "dark" is this ramp with --sat 0. */
+  [data-theme="dark"],
+  [data-theme="midnight"],
+  [data-theme="aubergine"] {
+    color-scheme: dark;
+    --white: var(--h) calc(var(--sat) * 0.5%) 4%;
+    --neutral-50: var(--h) calc(var(--sat) * 0.45%) 7%;
+    --neutral-100: var(--h) calc(var(--sat) * 0.4%) 10%;
+    --neutral-200: var(--h) calc(var(--sat) * 0.35%) 17%;
+    --neutral-300: var(--h) calc(var(--sat) * 0.3%) 24%;
+    --neutral-400: var(--h) calc(var(--sat) * 0.25%) 40%;
+    --neutral-500: var(--h) calc(var(--sat) * 0.25%) 58%;
+    --neutral-600: var(--h) calc(var(--sat) * 0.25%) 70%;
+    --neutral-700: var(--h) calc(var(--sat) * 0.25%) 80%;
+    --neutral-800: var(--h) calc(var(--sat) * 0.25%) 88%;
+    --neutral-900: var(--h) calc(var(--sat) * 0.2%) 94%;
+    --neutral-950: var(--h) calc(var(--sat) * 0.15%) 98%;
+    --black: 0 0% 0%;
+  }
+  [data-theme="ocean"] {
+    --h: 212;
+    --sat: 70;
+  }
+  [data-theme="forest"] {
+    --h: 150;
+    --sat: 40;
+  }
+  [data-theme="rose"] {
+    --h: 345;
+    --sat: 55;
+  }
+  [data-theme="sunset"] {
+    --h: 22;
+    --sat: 75;
+  }
+  [data-theme="lavender"] {
+    --h: 262;
+    --sat: 50;
+  }
+  [data-theme="teal"] {
+    --h: 186;
+    --sat: 60;
+  }
+  [data-theme="midnight"] {
+    --h: 225;
+    --sat: 50;
+  }
+  [data-theme="aubergine"] {
+    --h: 290;
+    --sat: 35;
+  }
+  [data-theme="dark"] {
+    --h: 0;
+    --sat: 0;
+  }
+  /* Lifts dark sections a little off the dark page so their edges show. */
+  [data-theme="dark"] .surface-dark,
+  [data-theme="midnight"] .surface-dark,
+  [data-theme="aubergine"] .surface-dark,
+  [data-theme="dark"] .article-content pre,
+  [data-theme="midnight"] .article-content pre,
+  [data-theme="aubergine"] .article-content pre {
+    --neutral-950: var(--h) calc(var(--sat) * 0.6%) 7%;
+  }
+  /* Resolved once on the themed element, so a wave inside a dark section
+     still matches the page background it flows into. */
+  [data-theme] {
+    --page-white: var(--white);
+    --page-neutral-50: var(--neutral-50);
+  }
+  /* Monochrome keeps the hand-tuned tokens in :root above. */
+  [data-theme]:not([data-theme="monochrome"]) {
+    --background: var(--white);
+    --foreground: var(--neutral-950);
+    --card: var(--white);
+    --card-foreground: var(--neutral-950);
+    --popover: var(--white);
+    --popover-foreground: var(--neutral-950);
+    --primary: var(--neutral-950);
+    --primary-foreground: var(--neutral-50);
+    --secondary: var(--neutral-100);
+    --secondary-foreground: var(--neutral-900);
+    --muted: var(--neutral-100);
+    --muted-foreground: var(--neutral-500);
+    --accent: var(--neutral-200);
+    --accent-foreground: var(--neutral-900);
+    --border: var(--neutral-200);
+    --input: var(--neutral-300);
+    --ring: var(--neutral-950);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
