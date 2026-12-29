@@ -32,6 +32,29 @@ test.describe('Site theme', () => {
     await visitor.close();
   });
 
+  test('the dark theme darkens light sections and keeps dark sections as they were', async ({ page }) => {
+    await signIn(page);
+    const color = (selector: string, property: 'color' | 'backgroundColor') =>
+      page.locator(selector).first().evaluate((el, prop) => getComputedStyle(el)[prop], property);
+    // Average of the RGB channels: 0 is black, 255 is white.
+    const brightness = async (selector: string, property: 'color' | 'backgroundColor') => {
+      const [r, g, b] = (await color(selector, property)).match(/\d+/g)!.map(Number);
+      return (r + g + b) / 3;
+    };
+
+    await page.goto('/');
+    const heroTitleInMonochrome = await color('#hero-title', 'color');
+
+    await page.request.put('/api/settings/theme', { data: { theme: 'dark' } });
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+
+    expect(await brightness('body', 'backgroundColor')).toBeLessThan(20);
+    expect(await brightness('#work-title', 'color')).toBeGreaterThan(200);
+    expect(await color('#hero-title', 'color')).toBe(heroTitleInMonochrome);
+    expect(await brightness('footer', 'backgroundColor')).toBeLessThan(30);
+  });
+
   test('only a signed-in admin can change the theme, and only to a known theme', async ({ page }) => {
     const anonymous = await page.request.put('/api/settings/theme', { data: { theme: 'warm' } });
     expect(anonymous.status()).toBe(401);

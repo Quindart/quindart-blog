@@ -10,7 +10,7 @@ export default function Footer() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <footer className="relative overflow-hidden bg-neutral-950 text-neutral-400">
+    <footer className="surface-dark relative overflow-hidden bg-neutral-950 text-neutral-400">
       <div className="grid-backdrop-dark pointer-events-none absolute inset-0 opacity-60" />
       <div className="container-page relative pb-10 pt-20">
         <div className="grid gap-12 border-b border-white/10 pb-14 md:grid-cols-[1.4fr_1fr_1fr]">

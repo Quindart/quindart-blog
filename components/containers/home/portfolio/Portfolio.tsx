@@ -140,7 +140,7 @@ export default function Portfolio() {
           brighten wherever the pointer (or the idle drifting light) goes. */}
       <Spotlight
         aria-labelledby="hero-title"
-        className="relative isolate overflow-hidden bg-neutral-950 pb-36 text-white sm:pb-44"
+        className="surface-dark relative isolate overflow-hidden bg-neutral-950 pb-36 text-white sm:pb-44"
       >
         <div className="spot-dots pointer-events-none absolute inset-0 -z-10" />
         <div className="spot-dots-lit pointer-events-none absolute inset-0 -z-10" />
@@ -295,7 +295,7 @@ export default function Portfolio() {
             </div>
           </div>
         </div>
-        <Wave fill="#ffffff" />
+        <Wave />
       </Spotlight>
 
       {/* ========================================================= MARQUEE */}
@@ -440,7 +440,7 @@ export default function Portfolio() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {/* Portrait + quote */}
           <Reveal className="md:row-span-2 lg:col-span-2">
-            <figure className="shine group relative h-full min-h-[420px] overflow-hidden rounded-[28px] bg-neutral-900">
+            <figure className="surface-dark shine group relative h-full min-h-[420px] overflow-hidden rounded-[28px] bg-neutral-900">
               <Image
                 src="/assets/images/avt.webp"
                 alt="Quang tập trung làm việc trong một hoạt động học tập"
@@ -487,7 +487,7 @@ export default function Portfolio() {
 
           {/* Focus */}
           <Reveal delay={160}>
-            <div className="card-lift relative h-full overflow-hidden rounded-[28px] bg-neutral-950 p-7 text-white">
+            <div className="surface-dark card-lift relative h-full overflow-hidden rounded-[28px] bg-neutral-950 p-7 text-white">
               <Bubbles tone="light" className="opacity-70" />
               <p className="eyebrow relative text-neutral-500">Tập trung</p>
               <ul className="relative mt-6 space-y-3">
@@ -554,9 +554,9 @@ export default function Portfolio() {
       <section
         id="cach-lam"
         aria-labelledby="approach-title"
-        className="relative isolate overflow-hidden bg-neutral-950 py-36 text-white sm:py-44"
+        className="surface-dark relative isolate overflow-hidden bg-neutral-950 py-36 text-white sm:py-44"
       >
-        <Wave fill="#ffffff" flip />
+        <Wave flip />
         <div className="grid-backdrop-dark pointer-events-none absolute inset-0 -z-10" />
         <Bubbles tone="light" className="-z-10 opacity-50" />
         <div className="container-page grid gap-14 lg:grid-cols-12">
@@ -598,7 +598,7 @@ export default function Portfolio() {
             ))}
           </ol>
         </div>
-        <Wave fill="#fafafa" />
+        <Wave fill="hsl(var(--page-neutral-50))" />
       </section>
 
       {/* ========================================================= WRITING */}
@@ -628,7 +628,7 @@ export default function Portfolio() {
         aria-labelledby="contact-title"
         className="scroll-mt-20 bg-neutral-50 px-3 pb-3 sm:px-5 sm:pb-5"
       >
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-neutral-950 px-6 py-24 text-center text-white sm:rounded-[44px] sm:py-32">
+        <div className="surface-dark relative isolate overflow-hidden rounded-[32px] bg-neutral-950 px-6 py-24 text-center text-white sm:rounded-[44px] sm:py-32">
           <div className="grid-backdrop-dark pointer-events-none absolute inset-0 -z-10" />
           <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-80 w-[60rem] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.14),transparent_65%)]" />
           <Bubbles tone="light" className="-z-10" />

@@ -3,6 +3,7 @@ export const THEMES = [
   { id: "monochrome", label: "Monochrome", description: "White, gray and black." },
   { id: "warm", label: "Warm paper", description: "Cream background, warm grays." },
   { id: "cool", label: "Cool slate", description: "Blue-tinted grays." },
+  { id: "dark", label: "Dark", description: "Dark background on every page." },
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];

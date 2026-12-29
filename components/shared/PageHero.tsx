@@ -45,7 +45,7 @@ export default function PageHero({
           </div>
         )}
       </div>
-      <Wave fill="#ffffff" />
+      <Wave />
     </section>
   );
 }

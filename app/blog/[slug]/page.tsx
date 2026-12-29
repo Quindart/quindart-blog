@@ -138,7 +138,7 @@ export default function BlogDetail() {
             </div>
           )}
         </div>
-        <Wave fill="#ffffff" />
+        <Wave />
       </header>
 
       {blog && (
@@ -174,7 +174,7 @@ export default function BlogDetail() {
               ))}
             </ul>
           )}
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl bg-neutral-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 surface-dark rounded-3xl bg-neutral-950 p-8 text-white sm:flex-row sm:items-center sm:p-10">
             <p className="display text-2xl font-semibold">
               Có ý tưởng muốn trao đổi?
             </p>

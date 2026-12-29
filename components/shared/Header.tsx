@@ -56,7 +56,7 @@ export default function Header() {
         className={cn(
           "sticky top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-300 ease-out-expo",
           dark
-            ? "border-b border-white/10 bg-neutral-950/80 backdrop-blur-xl"
+            ? "surface-dark border-b border-white/10 bg-neutral-950/80 backdrop-blur-xl"
             : scrolled
               ? "glass border-b border-neutral-200/80 shadow-[0_8px_30px_-20px_rgba(0,0,0,0.35)]"
               : "border-b border-transparent bg-white",
