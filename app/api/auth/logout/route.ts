@@ -12,9 +12,8 @@ export async function POST() {
   return res;
 }
 
-export async function GET() {
-  // Support GET for quick browser redirects
-  const res = NextResponse.redirect('/admin/dashboard/login');
+export async function GET(request: Request) {
+  const res = NextResponse.redirect(new URL('/admin/dashboard/login', request.url));
   res.cookies.set('token', '', { path: '/', maxAge: 0 });
   return res;
 }

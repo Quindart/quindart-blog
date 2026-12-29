@@ -45,7 +45,7 @@ Next.js 14 App Router portfolio/blog. Everything is in-process: no separate back
 **Models** (`lib/prisma/schema.prisma`): `User`, `Category`, `Post`, `Project`, `SEO`. `SEO` is a shared one-to-one satellite pointed at either a `Post` or a `Project`. `Post.content` and `Project.description` hold raw HTML/markdown and are rendered with `dangerouslySetInnerHTML` (see `app/blog/[slug]/page.tsx`). `Post.status` is a plain string (`"draft"` default, `"published"` used in practice) — no enum, and public read paths do not filter on it.
 
 **Auth is hand-rolled JWT**, not NextAuth/Clerk:
-- `POST /api/auth/login` verifies bcrypt (cost 12) and sets an HttpOnly `token` cookie signed with `process.env.JWT_SECRET` (falls back to `'dev-secret'` — set it in any real environment).
+- `POST /api/auth/login` verifies bcrypt (cost 12) and sets an HttpOnly `token` cookie signed with `process.env.JWT_SECRET` (`getJwtSecret()` in `lib/auth.ts` throws if it is unset). Every `User` row can log in with its email and password.
 - There is **no `middleware.ts`**. The only server-side guard is `app/admin/dashboard/(protected)/layout.tsx`, which reads the cookie and `jwt.verify`s it.
 - `lib/auth.ts` exports `requireAuth()` (throws `'Unauthorized'`) for route handlers, but only `POST /api/users` calls it. `GET /api/users` returns every user row (including password hashes) and all blog/project mutation endpoints are unauthenticated.
 
@@ -61,11 +61,10 @@ Next.js 14 App Router portfolio/blog. Everything is in-process: no separate back
 - Prettier is 2-space (`.prettierrc`), but `lib/services/**` and `app/api/**` were written with 4-space indent and are unformatted. Running `pnpm format` across the repo would reindent them — scope formatting to files you actually change.
 - Comments and user-facing API error strings are mixed English/Vietnamese (`app/api/projects/route.ts` returns Vietnamese messages). Match the surrounding file.
 - `app/api/blogs/route.ts` exports `PUT`/`DELETE` that read `params.slug`, but it is the collection route with no dynamic segment — those handlers are dead code. `app/api/blogs/[slug]/route.ts` only implements `GET`, so posts have no working write API.
-- `app/admin/login/page.tsx` redirects to `/dashboard/login`, which does not exist (should be `/admin/dashboard/login`). `GET /api/auth/logout` calls `NextResponse.redirect` with a relative URL, which Next rejects at runtime.
 - `app/blog/page.tsx` is a placeholder stub; the blog list actually renders on `/` via `app/page.tsx`.
 - `types/Blog.ts` and `types/Project.ts` hand-mirror the Prisma models (with `createdAt` as `string`, matching JSON responses). Keep them in sync when the schema changes.
 - `.ai/clerk.prompt.md` is an unapplied plan to migrate to Clerk auth — the codebase does not use Clerk today.
-- `.env` is gitignored and holds `DATABASE_URL` only; `JWT_SECRET` is currently unset (hence the `'dev-secret'` fallback).
+- `.env` is gitignored and holds `DATABASE_URL` and `JWT_SECRET`. `DATABASE_URL` points at Supabase, so seeding writes to that shared database.
 
 <!-- rtk-instructions v2 -->
 # RTK (Rust Token Killer) - Token-Optimized Commands

@@ -32,7 +32,7 @@ Create a `.env` file in the project root:
 
 ```bash
 DATABASE_URL="postgresql://user:password@localhost:5432/quindart"
-JWT_SECRET="a-long-random-string"           # falls back to 'dev-secret' if unset: always set it in production
+JWT_SECRET="a-long-random-string"           # signs the login cookie; login fails if unset
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"  # used for SEO metadata, sitemap and robots.txt
 NEXT_PUBLIC_POSTHOG_KEY=""                    # optional
 NEXT_PUBLIC_POSTHOG_HOST=""                   # optional

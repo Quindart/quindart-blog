@@ -1,7 +1,12 @@
 import { cookies } from 'next/headers';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret';
+// No fallback: this repo is public, so a default secret would let anyone forge a login.
+export function getJwtSecret() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET is not set');
+  return secret;
+}
 
 export function requireAuth() {
   const cookieStore = cookies();
@@ -11,7 +16,7 @@ export function requireAuth() {
   }
 
   try {
-    const payload = jwt.verify(token, JWT_SECRET);
+    const payload = jwt.verify(token, getJwtSecret());
     return payload;
   } catch (e) {
     throw new Error('Unauthorized');
