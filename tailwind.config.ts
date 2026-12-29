@@ -1,6 +1,19 @@
 import flowbite from "flowbite-react/tailwind";
 import type { Config } from "tailwindcss";
 
+// Grays, white and black read CSS variables, so a theme in styles/globals.css recolors
+// every hardcoded class like bg-white or text-neutral-500.
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const themed = (name: string) => `hsl(var(--${name}) / <alpha-value>)`;
+const grayScale = Object.fromEntries(
+  STEPS.map((step) => [step, themed(`neutral-${step}`)]),
+);
+// The Flowbite plugin styles form inputs with theme("colors.gray.*") and never fills in
+// <alpha-value>, so gray gets plain colors. No class in the repo uses gray with an opacity.
+const plainGrayScale = Object.fromEntries(
+  STEPS.map((step) => [step, `hsl(var(--neutral-${step}))`]),
+);
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -68,6 +81,11 @@ const config: Config = {
     },
     extend: {
       colors: {
+        white: themed("white"),
+        black: themed("black"),
+        neutral: grayScale,
+        gray: plainGrayScale,
+        slate: grayScale,
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

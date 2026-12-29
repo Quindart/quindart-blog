@@ -7,6 +7,7 @@ import Footer from "@/components/shared/Footer";
 import MainBottomNavigation from "@/components/shared/MainBottomNavigation";
 import PostHogProvider from "@/components/providers/PostHogProvider";
 import { siteConfig } from "@/lib/site";
+import { getSiteTheme } from "@/lib/services/theme.service";
 
 const sans = Inter({
   subsets: ["latin", "vietnamese"],
@@ -75,14 +76,16 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false, email: false, address: false },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = await getSiteTheme();
   return (
     <html
       lang="vi"
+      data-theme={theme}
       className={`${sans.variable} ${display.variable}`}
       suppressHydrationWarning
     >
