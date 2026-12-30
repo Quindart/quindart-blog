@@ -22,6 +22,11 @@ const KINDS: Partial<
   },
   midautumn: { symbols: ["sky-lantern"], motion: "rise", size: 22 },
   stars: { symbols: ["sparkle"], motion: "twinkle", size: 14 },
+  ocean: { symbols: ["drop"], motion: "rise", size: 13 },
+  sunrise: { symbols: ["seed"], motion: "rise", size: 20 },
+  sunset: { symbols: ["ember"], motion: "rise", size: 10 },
+  village: { symbols: ["bamboo"], motion: "fall", size: 15 },
+  city: { symbols: ["light-gold", "light-blue"], motion: "rise", size: 14 },
 };
 
 const scatter = (i: number, salt: number, min: number, max: number) =>

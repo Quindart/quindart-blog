@@ -1,7 +1,13 @@
 import { test, expect, type Page } from '@playwright/test';
+import { THEMES } from '../lib/theme';
 import { SCENES, holidayOn, nextHoliday, parseSceneSetting, sceneOn, sceneSettingToText } from '../lib/scene';
 
 const day = (text: string) => new Date(`${text}T05:00:00Z`); // noon in Vietnam
+
+test('no scene shares its name with a color theme', () => {
+  const themes = THEMES.map((theme) => theme.label as string);
+  expect(SCENES.filter((scene) => themes.includes(scene.label))).toEqual([]);
+});
 
 test.describe('Holiday calendar', () => {
   // Lunar dates checked against the published Vietnamese calendar.

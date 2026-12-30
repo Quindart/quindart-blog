@@ -45,39 +45,184 @@
   --bark: hsl(22 24% 32%);
   --snow: hsl(212 24% 26%);
 }
-.scenery-christmas.scenery-dark,
-[data-theme="dark"] .scenery-christmas,
-[data-theme="midnight"] .scenery-christmas,
-[data-theme="aubergine"] .scenery-christmas {
+.scenery-christmas:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
   --far: hsl(172 26% 11%);
   --mid: hsl(166 30% 15%);
   --near: hsl(162 36% 21%);
 }
-.scenery-nature.scenery-dark,
-[data-theme="dark"] .scenery-nature,
-[data-theme="midnight"] .scenery-nature,
-[data-theme="aubergine"] .scenery-nature {
+.scenery-nature:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
   --far: hsl(135 20% 10%);
   --mid: hsl(132 24% 15%);
   --near: hsl(128 28% 22%);
 }
-.scenery-midautumn.scenery-dark,
-[data-theme="dark"] .scenery-midautumn,
-[data-theme="midnight"] .scenery-midautumn,
-[data-theme="aubergine"] .scenery-midautumn {
+.scenery-midautumn:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
   --far: hsl(252 24% 13%);
   --mid: hsl(250 26% 18%);
   --moon: hsl(46 88% 82%);
   --glow: hsl(40 70% 52%);
   --cloud: hsl(248 18% 24%);
 }
-.scenery-stars.scenery-dark,
-[data-theme="dark"] .scenery-stars,
-[data-theme="midnight"] .scenery-stars,
-[data-theme="aubergine"] .scenery-stars {
+.scenery-stars:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
   --far: hsl(228 28% 12%);
   --mid: hsl(228 28% 17%);
   --star: hsl(226 40% 86%);
+}
+
+.scenery-ocean {
+  --sky: hsl(200 70% 93%);
+  --far: hsl(200 38% 82%);
+  --sea-1: hsl(198 58% 76%);
+  --sea-2: hsl(200 58% 64%);
+  --sea-3: hsl(204 58% 50%);
+  --foam: hsl(196 80% 94%);
+  --bird: hsl(210 20% 52%);
+  --sail: hsl(0 0% 100%);
+  --rock: hsl(205 16% 58%);
+}
+.scenery-ocean:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
+  --sky: hsl(208 60% 9%);
+  --far: hsl(210 30% 15%);
+  --sea-1: hsl(206 48% 17%);
+  --sea-2: hsl(206 52% 22%);
+  --sea-3: hsl(206 55% 28%);
+  --foam: hsl(200 45% 46%);
+  --bird: hsl(208 16% 52%);
+  --sail: hsl(205 28% 84%);
+  --rock: hsl(210 16% 28%);
+}
+.scenery-sunrise {
+  --sky: hsl(24 95% 90%);
+  --sun: hsl(38 96% 72%);
+  --glow: hsl(28 95% 78%);
+  --far: hsl(338 38% 89%);
+  --mid: hsl(330 28% 80%);
+  --near: hsl(318 20% 66%);
+  --mist: hsl(30 70% 97%);
+  --bird: hsl(330 14% 52%);
+}
+.scenery-sunrise:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
+  --sky: hsl(338 42% 12%);
+  --sun: hsl(34 90% 64%);
+  --glow: hsl(22 80% 48%);
+  --far: hsl(330 24% 18%);
+  --mid: hsl(322 26% 15%);
+  --near: hsl(312 26% 11%);
+  --mist: hsl(20 45% 44%);
+  --bird: hsl(338 16% 56%);
+}
+.scenery-sunset {
+  --sky: hsl(18 92% 88%);
+  --sun: hsl(16 92% 62%);
+  --glow: hsl(24 95% 72%);
+  --sea-1: hsl(16 62% 78%);
+  --sea-2: hsl(6 46% 66%);
+  --sea-3: hsl(345 32% 48%);
+  --foam: hsl(38 96% 82%);
+  --near: hsl(330 28% 30%);
+  --bird: hsl(340 22% 42%);
+}
+.scenery-sunset:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
+  --sky: hsl(14 60% 13%);
+  --sun: hsl(16 88% 54%);
+  --glow: hsl(14 80% 40%);
+  --sea-1: hsl(8 44% 22%);
+  --sea-2: hsl(350 38% 18%);
+  --sea-3: hsl(335 34% 14%);
+  --foam: hsl(26 85% 56%);
+  --near: hsl(325 26% 9%);
+  --bird: hsl(12 30% 52%);
+}
+.scenery-village {
+  --far: hsl(150 24% 87%);
+  --mid: hsl(128 24% 74%);
+  --near: hsl(100 34% 56%);
+  --field: hsl(74 48% 66%);
+  --roof: hsl(13 52% 54%);
+  --roof-line: hsl(11 50% 44%);
+  --wall: hsl(42 58% 88%);
+  --door: hsl(24 34% 38%);
+  --window: hsl(42 88% 68%);
+  --smoke: hsl(30 10% 82%);
+}
+.scenery-village:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
+  --far: hsl(152 20% 11%);
+  --mid: hsl(136 22% 16%);
+  --near: hsl(112 24% 21%);
+  --field: hsl(82 26% 24%);
+  --roof: hsl(12 38% 30%);
+  --roof-line: hsl(12 38% 22%);
+  --wall: hsl(32 18% 32%);
+  --door: hsl(20 26% 14%);
+  --window: hsl(40 92% 62%);
+  --smoke: hsl(30 6% 34%);
+}
+.scenery-city {
+  --sky: hsl(220 60% 95%);
+  --far: hsl(218 34% 90%);
+  --mid: hsl(219 30% 80%);
+  --near: hsl(221 28% 62%);
+  --window: hsl(43 96% 80%);
+}
+.scenery-city:is(
+  .scenery-dark,
+  [data-theme="dark"] *,
+  [data-theme="midnight"] *,
+  [data-theme="aubergine"] *
+) {
+  --sky: hsl(228 46% 11%);
+  --far: hsl(226 28% 14%);
+  --mid: hsl(225 28% 19%);
+  --near: hsl(224 28% 26%);
+  --window: hsl(42 92% 64%);
+}
+
+/* Color rising from the horizon and gone before it reaches the headings. */
+.scenery-wash {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: min(70%, 460px);
+  background: linear-gradient(to top, var(--sky) 20%, transparent);
 }
 
 .scenery-ground {
@@ -92,6 +237,10 @@
   bottom: 2.25rem;
   /* Low enough to stay under the text of the section. */
   height: clamp(110px, 12.5vw, 180px);
+}
+/* Houses need their doorsteps above the wave. */
+.scenery-village.scenery-on-wave .scenery-ground {
+  bottom: 3.25rem;
 }
 .scenery-top {
   position: absolute;
@@ -177,12 +326,45 @@
   width: clamp(120px, 20vw, 280px);
 }
 
+.scenery-sun {
+  position: absolute;
+  right: 9%;
+  bottom: clamp(20px, 3.4vw, 56px);
+  width: clamp(130px, 21vw, 310px);
+}
+.scenery-on-wave .scenery-sun {
+  right: 7%;
+  bottom: clamp(30px, 4.4vw, 70px);
+  width: clamp(110px, 16vw, 230px);
+}
+/* The sun sits on the horizon: behind the mountains, or dipping into the sea. */
+.scenery-sunrise .scenery-sun {
+  transform: translateY(30%);
+}
+.scenery-sunset .scenery-sun {
+  transform: translateY(24%);
+}
+.scenery-birds {
+  position: absolute;
+  top: 16%;
+  right: 24%;
+  width: clamp(80px, 11vw, 160px);
+}
+.scenery-kites {
+  position: absolute;
+  top: 0;
+  right: 3%;
+  width: clamp(150px, 25vw, 360px);
+}
+
 /* On a phone the headings use the full width, so what hangs over them fades. */
 @media (max-width: 639px) {
   .scenery-branch-top,
   .scenery-hanging,
   .scenery-moon,
   .scenery-cloud,
+  .scenery-birds,
+  .scenery-kites,
   .scenery-dipper {
     opacity: 0.55;
   }
@@ -289,6 +471,45 @@
     transform: rotate(-28deg) translate3d(-460px, 0, 0);
   }
 }
+/* Moves by one full wave, so the loop has no seam. */
+@keyframes swell {
+  to {
+    transform: translateX(var(--shift));
+  }
+}
+@keyframes sail {
+  from {
+    transform: translateY(2px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+@keyframes sun-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes smoke {
+  from {
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: translate(14px, -46px) scale(1.7);
+  }
+}
+.scenery .sway,
+.scenery .smoke,
+.scenery .rays {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.scenery .rays {
+  transform-origin: 50% 50%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .particle {
     animation: particle-fall var(--d) linear infinite;
@@ -332,6 +553,22 @@
   }
   .scenery .twinkle {
     animation: scene-twinkle 3.4s ease-in-out infinite;
+  }
+  .scenery .swell {
+    animation: swell var(--d) linear infinite;
+  }
+  .scenery .sway {
+    animation: sail 4.5s ease-in-out infinite alternate;
+  }
+  .scenery .rays {
+    animation: sun-rays 90s linear infinite;
+  }
+  .scenery .smoke {
+    animation: smoke 5s ease-out infinite;
+  }
+  .scenery-birds,
+  .scenery-kites {
+    animation: cloud-drift 11s ease-in-out infinite alternate;
   }
   .shooting-star {
     animation: shooting-star 13s ease-in infinite;
@@ -380,6 +617,16 @@
 .scene-preview .cloud-b {
   top: 24px;
   width: 38px;
+}
+.scene-preview .scenery-sun {
+  bottom: 18px;
+  width: 84px;
+}
+.scene-preview .scenery-birds {
+  width: 44px;
+}
+.scene-preview .scenery-kites {
+  width: 104px;
 }
 .scene-preview .scenery-dipper {
   width: 90px;
