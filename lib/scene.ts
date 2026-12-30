@@ -1,5 +1,6 @@
 // Background scenes of the public site. The drawings are in components/ui/scene and
 // their colors and motion in styles/scenes.css.
+// Labels must differ from the color themes in lib/theme.ts: both are picked on one page.
 export const SCENES = [
   {
     id: "bubbles",
@@ -30,6 +31,31 @@ export const SCENES = [
     id: "stars",
     label: "Starry night",
     description: "Twinkling stars and a shooting star.",
+  },
+  {
+    id: "ocean",
+    label: "Seaside",
+    description: "Rolling waves, a sailboat and a lighthouse.",
+  },
+  {
+    id: "sunrise",
+    label: "Sunrise",
+    description: "First light over misty mountains.",
+  },
+  {
+    id: "sunset",
+    label: "Dusk",
+    description: "A low sun over the sea and coconut palms.",
+  },
+  {
+    id: "village",
+    label: "Village",
+    description: "Tiled roofs, areca palms, rice fields and kites.",
+  },
+  {
+    id: "city",
+    label: "City",
+    description: "A skyline with windows lighting up.",
   },
   { id: "none", label: "None", description: "Plain background, no motion." },
 ] as const;

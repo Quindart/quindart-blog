@@ -151,6 +151,40 @@ export default function Symbols() {
         />
       </symbol>
 
+      <symbol id="scene-drop" viewBox="-12 -12 24 24">
+        <circle r="9" fill="#8cc9e8" opacity="0.35" />
+        <circle r="9" fill="none" stroke="#5fa9d3" strokeWidth="1.4" />
+        <circle cx="-3" cy="-3.4" r="2" fill="#fff" />
+      </symbol>
+      {/* A dandelion seed under its parachute. */}
+      <symbol id="scene-seed" viewBox="-12 -14 24 30">
+        <path
+          d="M0 14V0M0 0L-10 -5M0 0L-7 -10M0 0L-2.5 -12.5M0 0L2.5 -12.5M0 0L7 -10M0 0L10 -5"
+          fill="none"
+          stroke="#c9a08a"
+          strokeWidth="0.9"
+          strokeLinecap="round"
+        />
+        <ellipse cy="13" rx="1.3" ry="2.6" fill="#9a6b52" />
+      </symbol>
+      <symbol id="scene-ember" viewBox="-12 -12 24 24">
+        <circle r="11" fill="#f6a04d" opacity="0.25" />
+        <circle r="5" fill="#f2913a" />
+      </symbol>
+      <symbol id="scene-bamboo" viewBox="-6 -24 12 28">
+        <path d="M0 3C-5 -5 -4 -16 0 -23C4 -16 5 -5 0 3Z" fill="#8aa84a" />
+        <path d="M0 3V-18" stroke="#5f7a2c" strokeWidth="0.8" />
+      </symbol>
+      {[
+        ["gold", "#f2bd55"],
+        ["blue", "#7fa6e0"],
+      ].map(([name, fill]) => (
+        <symbol key={name} id={`scene-light-${name}`} viewBox="-12 -12 24 24">
+          <circle r="11" fill={fill} opacity="0.3" />
+          <circle r="7" fill={fill} opacity="0.45" />
+        </symbol>
+      ))}
+
       <symbol id="scene-sky-lantern" viewBox="0 0 40 52">
         <path d="M8 8C12 1 28 1 32 8L36 38C30 44 10 44 4 38Z" fill="#f0913a" />
         <path
