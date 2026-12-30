@@ -209,6 +209,9 @@
   [data-theme="aubergine"] {
     color-scheme: dark;
     --ink-invert: 1;
+    /* The red of light themes is too dark to read as text on a dark page. */
+    --destructive: 0 84% 68%;
+    --destructive-foreground: 0 0% 4%;
     --white: var(--h) calc(var(--sat) * 0.5%) 4%;
     --neutral-50: var(--h) calc(var(--sat) * 0.45%) 7%;
     --neutral-100: var(--h) calc(var(--sat) * 0.4%) 10%;

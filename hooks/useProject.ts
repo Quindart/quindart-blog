@@ -1,5 +1,5 @@
 import { Project } from '@/lib/prisma/generated';
-import { ProjectInput, UpdateProjectInput, UseProject } from '@/types/Project';
+import { UseProject } from '@/types/Project';
 import { useState, useCallback } from 'react';
 
 
@@ -45,82 +45,6 @@ export const useProject = (): UseProject => {
         }
     }, []);
 
-    const createProject = useCallback(async (data: ProjectInput): Promise<Project | null> => {
-        setLoading(true);
-        setError(null);
-        try {
-            const response = await fetch('/api/projects', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            });
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || 'Lỗi khi tạo dự án');
-            }
-            const newProject = await response.json();
-            setProjects(prev => (prev ? [...prev, newProject] : [newProject]));
-            return newProject;
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Lỗi không xác định');
-            return null;
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
-    // Cập nhật dự án
-    const updateProject = useCallback(async (data: UpdateProjectInput): Promise<Project | null> => {
-        setLoading(true);
-        setError(null);
-        try {
-            const response = await fetch('/api/projects', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            });
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || 'Lỗi khi cập nhật dự án');
-            }
-            const updatedProject = await response.json();
-            setProjects(prev =>
-                prev ? prev.map(p => (p.id === updatedProject.id ? updatedProject : p)) : null
-            );
-            setProject(updatedProject);
-            return updatedProject;
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Lỗi không xác định');
-            return null;
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
-    // Xóa dự án
-    const deleteProject = useCallback(async (id: number): Promise<Project | null> => {
-        setLoading(true);
-        setError(null);
-        try {
-            const response = await fetch(`/api/projects?id=${id}`, {
-                method: 'DELETE',
-            });
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || 'Lỗi khi xóa dự án');
-            }
-            const deletedProject = await response.json();
-            setProjects(prev => (prev ? prev.filter(p => p.id !== id) : null));
-            setProject(null);
-            return deletedProject.project;
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Lỗi không xác định');
-            return null;
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
     return {
         projects,
         project,
@@ -128,8 +52,5 @@ export const useProject = (): UseProject => {
         error,
         fetchProjects,
         fetchProjectBySlug,
-        createProject,
-        updateProject,
-        deleteProject,
     };
 };

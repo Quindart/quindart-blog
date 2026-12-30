@@ -12,8 +12,9 @@ test.describe('API access without signing in', () => {
     ['POST', '/api/projects'],
     ['PUT', '/api/projects'],
     ['DELETE', '/api/projects'],
-    ['PUT', '/api/blogs'],
-    ['DELETE', '/api/blogs'],
+    ['POST', '/api/blogs'],
+    ['PUT', '/api/blogs/any'],
+    ['DELETE', '/api/blogs/any'],
   ]) {
     test(`${method} ${path} is refused`, async ({ request }) => {
       expect((await request.fetch(path, { method, data: {} })).status()).toBe(401);

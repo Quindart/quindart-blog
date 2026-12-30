@@ -1,131 +1,54 @@
-import { Project } from '../prisma/generated';
+import type { ProjectInput } from '../content-input';
+import type { Prisma } from '../prisma/generated';
 import { prisma } from '../prisma/prisma';
+import { connectCategory } from './category.service';
 import { publicAuthor } from './user.service';
 
+const include = {
+    seo: true,
+    author: publicAuthor,
+    category: true,
+} satisfies Prisma.ProjectInclude;
+
+export type ProjectDetail = Prisma.ProjectGetPayload<{ include: typeof include }>;
+
 export class ProjectService {
-    async createProject(data: {
-        title: string;
-        slug: string;
-        description: string;
-        images?: string[];
-        links?: string[];
-        authorId: number;
-        categoryId?: number;
-        seo?: {
-            metaTitle: string;
-            metaDescription: string;
-            keywords: string[];
-            canonicalUrl?: string;
-        };
-    }): Promise<Project> {
+    async createProject({ category, ...project }: ProjectInput, authorId: number): Promise<ProjectDetail> {
         return prisma.project.create({
             data: {
-                title: data.title,
-                slug: data.slug,
-                description: data.description,
-                images: data.images || [],
-                links: data.links || [],
-                authorId: data.authorId,
-                categoryId: data.categoryId,
-                seo: data.seo
-                    ? {
-                        create: {
-                            metaTitle: data.seo.metaTitle,
-                            metaDescription: data.seo.metaDescription,
-                            keywords: data.seo.keywords,
-                            canonicalUrl: data.seo.canonicalUrl,
-                        },
-                    }
-                    : undefined,
+                ...project,
+                author: { connect: { id: authorId } },
+                category: category ? connectCategory(category) : undefined,
             },
-            include: {
-                seo: true,
-                author: publicAuthor,
-                category: true,
-            },
+            include,
         });
     }
-    async getAllProjects(): Promise<Project[]> {
-        return prisma.project.findMany({
-            include: {
-                seo: true,
-                author: publicAuthor,
-                category: true,
-            },
-        });
+
+    async getAllProjects(): Promise<ProjectDetail[]> {
+        return prisma.project.findMany({ orderBy: { createdAt: 'desc' }, include });
     }
-    async getProjectBySlug(slug: string): Promise<Project | null> {
-        return prisma.project.findUnique({
-            where: { slug },
-            include: {
-                seo: true,
-                author: publicAuthor,
-                category: true,
-            },
-        });
+
+    async getProjectBySlug(slug: string): Promise<ProjectDetail | null> {
+        return prisma.project.findUnique({ where: { slug }, include });
     }
-    async getProjectById(id: number): Promise<Project | null> {
-        return prisma.project.findUnique({
-            where: { id },
-            include: {
-                seo: true,
-                author: publicAuthor,
-                category: true,
-            },
-        });
-    }
-    async updateProject(
-        id: number,
-        data: {
-            title?: string;
-            slug?: string;
-            description?: string;
-            images?: string[];
-            links?: string[];
-            categoryId?: number;
-            seo?: {
-                metaTitle?: string;
-                metaDescription?: string;
-                keywords?: string[];
-                canonicalUrl?: string;
-            };
-        }
-    ): Promise<Project> {
+
+    async updateProject(id: number, { category, ...project }: ProjectInput): Promise<ProjectDetail> {
         return prisma.project.update({
             where: { id },
             data: {
-                title: data.title,
-                slug: data.slug,
-                description: data.description,
-                images: data.images,
-                links: data.links,
-                categoryId: data.categoryId,
-                seo: data.seo
-                    ? {
-                        update: {
-                            metaTitle: data.seo.metaTitle,
-                            metaDescription: data.seo.metaDescription,
-                            keywords: data.seo.keywords,
-                            canonicalUrl: data.seo.canonicalUrl,
-                        },
-                    }
-                    : undefined,
+                ...project,
+                category: category ? connectCategory(category) : { disconnect: true },
             },
-            include: {
-                seo: true,
-                author: publicAuthor,
-                category: true,
-            },
+            include,
         });
     }
 
-    async deleteProject(id: number): Promise<Project> {
-        return prisma.project.delete({
-            where: { id },
-            include: {
-                seo: true,
-            },
-        });
+    async deleteProject(id: number): Promise<void> {
+        // The database would keep the SEO row and only clear its projectId.
+        await prisma.$transaction([
+            prisma.sEO.deleteMany({ where: { projectId: id } }),
+            prisma.project.delete({ where: { id } }),
+        ]);
     }
 }
 

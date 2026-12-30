@@ -1,32 +1,36 @@
-"use client";
-import React, { useEffect, useState } from 'react';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Plus } from "lucide-react";
+import ContentTable from "@/components/admin/ContentTable";
+import PageHeader from "@/components/admin/PageHeader";
+import { Button } from "@/components/ui/button";
+import { projectRow } from "@/lib/admin-rows";
+import { requireAdminPage } from "@/lib/auth";
+import { projectService } from "@/lib/services/project.service";
 
-export default function ProjectsAdminPage() {
-  const [items, setItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export const metadata: Metadata = { title: "Projects" };
 
-  useEffect(() => {
-    async function load() {
-      const res = await fetch('/api/projects', { credentials: 'same-origin' });
-      const data = await res.json();
-      setItems(data || []);
-      setLoading(false);
-    }
-    load();
-  }, []);
-
+export default async function ProjectsPage() {
+  await requireAdminPage();
+  const projects = await projectService.getAllProjects();
+  const newHref = "/admin/dashboard/projects/new";
   return (
-    <div>
-      <h1 className="text-2xl mb-4">Projects</h1>
-      {loading ? (
-        <div>Loading...</div>
-      ) : (
-        <ul className="space-y-2">
-          {items.map((p) => (
-            <li key={p.id} className="p-3 bg-white rounded shadow-sm">{p.title}</li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <>
+      <PageHeader
+        title="Projects"
+        description="The work shown on the projects page."
+      >
+        <Button asChild>
+          <Link href={newHref}>
+            <Plus aria-hidden="true" /> New project
+          </Link>
+        </Button>
+      </PageHeader>
+      <ContentTable
+        kind="project"
+        rows={projects.map(projectRow)}
+        newHref={newHref}
+      />
+    </>
   );
 }

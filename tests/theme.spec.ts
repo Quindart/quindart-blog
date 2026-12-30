@@ -4,11 +4,11 @@ import { THEMES } from '../lib/theme';
 // Seeded by scripts/seed-test-user.js. The theme is stored in the shared database,
 // so every test that changes it puts monochrome back afterwards.
 async function signIn(page: Page) {
-  await page.goto('/admin/dashboard/login');
+  await page.goto('/admin/login');
   await page.getByLabel('Email').fill('test@admin.local');
-  await page.getByLabel('Password').fill('TestPass123!');
+  await page.getByLabel('Password', { exact: true }).fill('TestPass123!');
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'Admin Dashboard' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible();
 }
 
 const pageBackground = (page: Page) =>

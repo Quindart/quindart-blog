@@ -13,7 +13,7 @@ export async function POST() {
 }
 
 export async function GET(request: Request) {
-  const res = NextResponse.redirect(new URL('/admin/dashboard/login', request.url));
+  const res = NextResponse.redirect(new URL('/admin/login', request.url));
   res.cookies.set('token', '', { path: '/', maxAge: 0 });
   return res;
 }
