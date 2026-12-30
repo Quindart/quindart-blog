@@ -39,7 +39,6 @@ export async function generateMetadata({
     description,
     keywords: seo?.keywords,
     alternates: { canonical: seo?.canonicalUrl || path },
-    robots: post.status === "published" ? undefined : { index: false },
     openGraph: {
       type: "article",
       url: path,

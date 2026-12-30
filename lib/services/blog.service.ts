@@ -1,5 +1,6 @@
 import { Post } from '../prisma/generated';
 import { prisma } from '../prisma/prisma';
+import { publicAuthor } from './user.service';
 
 export class BlogService {
     async createPost(data: {
@@ -41,30 +42,31 @@ export class BlogService {
             },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
     }
 
-    // Lấy tất cả bài viết
-    async getAllPosts(): Promise<Post[]> {
+    // Lấy tất cả bài viết, kể cả bản nháp nếu includeDrafts
+    async getAllPosts({ includeDrafts = false } = {}): Promise<Post[]> {
         return prisma.post.findMany({
+            where: includeDrafts ? undefined : { status: 'published' },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
     }
 
-    // Lấy bài viết theo slug
-    async getPostBySlug(slug: string): Promise<Post | null> {
+    // Lấy bài viết theo slug, kể cả bản nháp nếu includeDrafts
+    async getPostBySlug(slug: string, { includeDrafts = false } = {}): Promise<Post | null> {
         return prisma.post.findUnique({
-            where: { slug },
+            where: { slug, status: includeDrafts ? undefined : 'published' },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
@@ -76,7 +78,7 @@ export class BlogService {
             where: { id },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
@@ -124,7 +126,7 @@ export class BlogService {
             },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });

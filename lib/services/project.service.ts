@@ -1,5 +1,6 @@
 import { Project } from '../prisma/generated';
 import { prisma } from '../prisma/prisma';
+import { publicAuthor } from './user.service';
 
 export class ProjectService {
     async createProject(data: {
@@ -39,7 +40,7 @@ export class ProjectService {
             },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
@@ -48,7 +49,7 @@ export class ProjectService {
         return prisma.project.findMany({
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
@@ -58,7 +59,7 @@ export class ProjectService {
             where: { slug },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
@@ -68,7 +69,7 @@ export class ProjectService {
             where: { id },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });
@@ -112,7 +113,7 @@ export class ProjectService {
             },
             include: {
                 seo: true,
-                author: true,
+                author: publicAuthor,
                 category: true,
             },
         });

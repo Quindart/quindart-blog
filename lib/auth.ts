@@ -23,6 +23,15 @@ export function requireAuth() {
   }
 }
 
+export function isSignedIn() {
+  try {
+    requireAuth();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function auth() {
   return requireAuth();
 }

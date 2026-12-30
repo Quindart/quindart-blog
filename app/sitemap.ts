@@ -35,14 +35,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const posts = await blogService.getAllPosts();
-    const postRoutes: MetadataRoute.Sitemap = posts
-      .filter((post) => post.status === "published")
-      .map((post) => ({
-        url: `${siteConfig.url}/blog/${encodeURIComponent(post.slug)}`,
-        lastModified: post.updatedAt,
-        changeFrequency: "monthly",
-        priority: 0.6,
-      }));
+    const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+      url: `${siteConfig.url}/blog/${encodeURIComponent(post.slug)}`,
+      lastModified: post.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    }));
     return [...staticRoutes, ...postRoutes];
   } catch {
     // Database unavailable (e.g. at build time) — still serve the static routes.

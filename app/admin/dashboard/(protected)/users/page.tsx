@@ -9,7 +9,7 @@ export default function UsersAdminPage() {
     async function load() {
       const res = await fetch('/api/users', { credentials: 'same-origin' });
       const data = await res.json();
-      setUsers(data || []);
+      setUsers(Array.isArray(data) ? data : []);
       setLoading(false);
     }
     load();

@@ -42,12 +42,14 @@ Next.js 14 App Router portfolio/blog. Everything is in-process: no separate back
 
 **Prisma generated client is non-standard and committed to git** at `lib/prisma/generated` (`output` override in the schema, with `debian-openssl-3.0.x` binary target for deploy). Import types from `@/lib/prisma/generated`, not `@prisma/client`. Regenerating produces large diffs in tracked files — expected, not accidental.
 
-**Models** (`lib/prisma/schema.prisma`): `User`, `Category`, `Post`, `Project`, `SEO`. `SEO` is a shared one-to-one satellite pointed at either a `Post` or a `Project`. `Post.content` and `Project.description` hold raw HTML/markdown and are rendered with `dangerouslySetInnerHTML` (see `app/blog/[slug]/page.tsx`). `Post.status` is a plain string (`"draft"` default, `"published"` used in practice) — no enum, and public read paths do not filter on it.
+**Models** (`lib/prisma/schema.prisma`): `User`, `Category`, `Post`, `Project`, `SEO`. `SEO` is a shared one-to-one satellite pointed at either a `Post` or a `Project`. `Post.content` and `Project.description` hold raw HTML/markdown and are rendered with `dangerouslySetInnerHTML` (see `app/blog/[slug]/page.tsx`). `Post.status` is a plain string (`"draft"` default, `"published"` used in practice) — no enum. `blogService.getAllPosts` and `getPostBySlug` return published posts only unless called with `{ includeDrafts: true }`; the blog API passes that for a signed-in admin.
 
 **Auth is hand-rolled JWT**, not NextAuth/Clerk:
 - `POST /api/auth/login` verifies bcrypt (cost 12) and sets an HttpOnly `token` cookie signed with `process.env.JWT_SECRET` (`getJwtSecret()` in `lib/auth.ts` throws if it is unset). Every `User` row can log in with its email and password.
 - There is **no `middleware.ts`**. The only server-side guard is `app/admin/dashboard/(protected)/layout.tsx`, which reads the cookie and `jwt.verify`s it.
-- `lib/auth.ts` exports `requireAuth()` (throws `'Unauthorized'`) for route handlers, but only `POST /api/users` calls it. `GET /api/users` returns every user row (including password hashes) and all blog/project mutation endpoints are unauthenticated.
+- `lib/auth.ts` exports `requireAuth()` (throws `'Unauthorized'`) and `isSignedIn()` for route handlers. Every `/api/users` handler and every blog/project/theme write calls one of them; a new write handler must too, because the page guard does not cover the API.
+- Never return a `User` row whole: `lib/services/user.service.ts` selects without `password`, and posts and projects include `author: publicAuthor` (id and name). `tests/api-access.spec.ts` checks both rules.
+- A `GET` handler without a `request` argument is prerendered at build time, so one whose answer depends on the cookie needs `export const dynamic = 'force-dynamic'`.
 
 **Duplicate `/admin/dashboard` route:** both `app/admin/dashboard/page.tsx` and `app/admin/dashboard/(protected)/page.tsx` resolve to `/admin/dashboard` with identical content. The build resolves to the non-grouped one — it prerenders as static, so the `(protected)` auth guard does **not** apply to `/admin/dashboard` itself, only to `/posts`, `/projects`, `/users` beneath it. Deleting the ungrouped `page.tsx` (and its `layout.tsx`, whose sidebar/header the protected layout imports but never renders) is the fix if you touch this area.
 

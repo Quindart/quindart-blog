@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isSignedIn } from '@/lib/auth';
 import { projectService } from '@/lib/services/project.service';
 
 export async function GET(request: NextRequest) {
@@ -23,6 +24,10 @@ export async function GET(request: NextRequest) {
 
 // Xử lý POST: Tạo dự án mới
 export async function POST(request: NextRequest) {
+    if (!isSignedIn()) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
         const body = await request.json();
         const { title, slug, description, images, links, authorId, categoryId, seo } = body;
@@ -53,6 +58,10 @@ export async function POST(request: NextRequest) {
 }
 
 export async function PUT(request: NextRequest) {
+    if (!isSignedIn()) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
         const body = await request.json();
         const { id, title, slug, description, images, links, categoryId, seo } = body;
@@ -78,6 +87,10 @@ export async function PUT(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+    if (!isSignedIn()) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
         const { searchParams } = new URL(request.url);
         const id = searchParams.get('id');

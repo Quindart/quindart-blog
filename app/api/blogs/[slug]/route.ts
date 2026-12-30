@@ -1,11 +1,15 @@
 import { blogService } from '@/lib/services/blog.service';
+import { isSignedIn } from '@/lib/auth';
 import { NextResponse } from 'next/server';
+
+export const dynamic = 'force-dynamic';
+
 export async function GET(
     request: Request,
     { params }: { params: { slug: string } }
 ) {
     try {
-        const post = await blogService.getPostBySlug(params.slug);
+        const post = await blogService.getPostBySlug(params.slug, { includeDrafts: isSignedIn() });
         if (!post) {
             return NextResponse.json({ error: 'Post not found' }, { status: 404 });
         }

@@ -1,9 +1,13 @@
 import { blogService } from '@/lib/services/blog.service';
+import { isSignedIn } from '@/lib/auth';
 import { NextResponse } from 'next/server';
+
+// The answer depends on who asks, so it must never be prerendered at build time.
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
     try {
-        const posts = await blogService.getAllPosts();
+        const posts = await blogService.getAllPosts({ includeDrafts: isSignedIn() });
         return NextResponse.json(posts, { status: 200 });
     } catch (error) {
         console.error('Error fetching posts:', error);
@@ -15,9 +19,13 @@ export async function PUT(
     request: Request,
     { params }: { params: { slug: string } }
 ) {
+    if (!isSignedIn()) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
         const body = await request.json();
-        const post = await blogService.getPostBySlug(params.slug);
+        const post = await blogService.getPostBySlug(params.slug, { includeDrafts: true });
         if (!post) {
             return NextResponse.json({ error: 'Post not found' }, { status: 404 });
         }
@@ -52,8 +60,12 @@ export async function DELETE(
     request: Request,
     { params }: { params: { slug: string } }
 ) {
+    if (!isSignedIn()) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     try {
-        const post = await blogService.getPostBySlug(params.slug);
+        const post = await blogService.getPostBySlug(params.slug, { includeDrafts: true });
         if (!post) {
             return NextResponse.json({ error: 'Post not found' }, { status: 404 });
         }
