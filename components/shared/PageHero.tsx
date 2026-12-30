@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Bubbles from "@/components/ui/motion/Bubbles";
+import Backdrop from "@/components/ui/scene/Backdrop";
 import Wave from "@/components/ui/motion/Wave";
 
 export default function PageHero({
@@ -16,7 +16,7 @@ export default function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-b from-white to-neutral-100 pb-28 pt-14 sm:pb-36 sm:pt-20">
       <div className="grid-backdrop pointer-events-none absolute inset-0 -z-10" />
-      <Bubbles className="-z-10" />
+      <Backdrop wave className="-z-10" />
       <div className="container-page">
         <p className="eyebrow fade-up">
           <span className="h-px w-8 bg-neutral-300" />

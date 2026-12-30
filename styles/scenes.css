@@ -1,0 +1,389 @@
+/* Background scenes, picked in /admin/dashboard/theme. See lib/scene.ts. */
+
+/* ------------------------------------------------------------------ */
+/* Scenery: the drawing behind a section                               */
+/* ------------------------------------------------------------------ */
+.scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --line: hsl(30 8% 60%);
+  --bark: hsl(24 22% 46%);
+  --bud: hsl(345 60% 62%);
+  --snow: hsl(210 50% 96%);
+}
+.scenery-christmas {
+  --far: hsl(170 22% 84%);
+  --mid: hsl(163 24% 70%);
+  --near: hsl(160 32% 42%);
+}
+.scenery-nature {
+  --far: hsl(120 26% 88%);
+  --mid: hsl(122 26% 74%);
+  --near: hsl(128 28% 50%);
+}
+.scenery-midautumn {
+  --far: hsl(32 55% 90%);
+  --mid: hsl(28 48% 82%);
+  --moon: hsl(46 95% 84%);
+  --glow: hsl(42 90% 66%);
+  --cloud: hsl(30 45% 90%);
+}
+.scenery-stars {
+  --far: hsl(226 30% 90%);
+  --mid: hsl(226 26% 82%);
+  --star: hsl(226 22% 66%);
+}
+/* Night colors: in sections that are dark by design, and everywhere on dark
+   themes. A new dark theme has to be added to these lists too. */
+.scenery-dark,
+[data-theme="dark"] .scenery,
+[data-theme="midnight"] .scenery,
+[data-theme="aubergine"] .scenery {
+  --line: hsl(30 6% 38%);
+  --bark: hsl(22 24% 32%);
+  --snow: hsl(212 24% 26%);
+}
+.scenery-christmas.scenery-dark,
+[data-theme="dark"] .scenery-christmas,
+[data-theme="midnight"] .scenery-christmas,
+[data-theme="aubergine"] .scenery-christmas {
+  --far: hsl(172 26% 11%);
+  --mid: hsl(166 30% 15%);
+  --near: hsl(162 36% 21%);
+}
+.scenery-nature.scenery-dark,
+[data-theme="dark"] .scenery-nature,
+[data-theme="midnight"] .scenery-nature,
+[data-theme="aubergine"] .scenery-nature {
+  --far: hsl(135 20% 10%);
+  --mid: hsl(132 24% 15%);
+  --near: hsl(128 28% 22%);
+}
+.scenery-midautumn.scenery-dark,
+[data-theme="dark"] .scenery-midautumn,
+[data-theme="midnight"] .scenery-midautumn,
+[data-theme="aubergine"] .scenery-midautumn {
+  --far: hsl(252 24% 13%);
+  --mid: hsl(250 26% 18%);
+  --moon: hsl(46 88% 82%);
+  --glow: hsl(40 70% 52%);
+  --cloud: hsl(248 18% 24%);
+}
+.scenery-stars.scenery-dark,
+[data-theme="dark"] .scenery-stars,
+[data-theme="midnight"] .scenery-stars,
+[data-theme="aubergine"] .scenery-stars {
+  --far: hsl(228 28% 12%);
+  --mid: hsl(228 28% 17%);
+  --star: hsl(226 40% 86%);
+}
+
+.scenery-ground {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(130px, 21vw, 300px);
+}
+/* A Wave covers the last 5 to 7rem, so the ground starts a little below its crest. */
+.scenery-on-wave .scenery-ground {
+  bottom: 2.25rem;
+  /* Low enough to stay under the text of the section. */
+  height: clamp(110px, 12.5vw, 180px);
+}
+.scenery-top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  width: 100%;
+  height: clamp(48px, 5.6vw, 80px);
+}
+.scenery-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scenery-branch {
+  position: absolute;
+  width: clamp(170px, 30vw, 430px);
+  height: auto;
+}
+.scenery-branch-top {
+  top: 0;
+  right: 0;
+  transform-origin: 100% 0;
+}
+.scenery-branch-bottom {
+  right: 0;
+  bottom: 0;
+  width: clamp(130px, 21vw, 300px);
+  /* The same branch, growing up from the lower corner. */
+  transform: scaleY(-1);
+}
+.scenery-on-wave .scenery-branch-bottom {
+  bottom: 4.5rem;
+}
+
+.scenery-hanging {
+  position: absolute;
+  top: 0;
+  width: clamp(34px, 5vw, 72px);
+  aspect-ratio: 8 / 15;
+  transform-origin: 50% 0;
+}
+.hang-a {
+  right: 36%;
+}
+.hang-b {
+  right: 44%;
+  width: clamp(26px, 3.6vw, 52px);
+}
+.hang-c {
+  right: 46%;
+  width: clamp(26px, 3.6vw, 52px);
+}
+.scenery-midautumn .hang-a {
+  width: clamp(44px, 6.4vw, 92px);
+  aspect-ratio: 12 / 17;
+}
+
+.scenery-moon {
+  position: absolute;
+  top: 2%;
+  right: 4%;
+  width: clamp(120px, 17vw, 250px);
+}
+.scenery-cloud {
+  position: absolute;
+  width: clamp(90px, 13vw, 190px);
+}
+.cloud-a {
+  top: clamp(80px, 11vw, 165px);
+  right: 9%;
+}
+.cloud-b {
+  top: clamp(40px, 6vw, 90px);
+  right: 1%;
+  width: clamp(64px, 9vw, 130px);
+}
+.scenery-dipper {
+  position: absolute;
+  top: 9%;
+  right: 6%;
+  width: clamp(120px, 20vw, 280px);
+}
+
+/* On a phone the headings use the full width, so what hangs over them fades. */
+@media (max-width: 639px) {
+  .scenery-branch-top,
+  .scenery-hanging,
+  .scenery-moon,
+  .scenery-cloud,
+  .scenery-dipper {
+    opacity: 0.55;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Particles: snow, petals, leaves, lanterns and stars over the page   */
+/* ------------------------------------------------------------------ */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* As tall as the layer, so moving by 100% crosses it whatever its height. */
+.particle {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: 100%;
+  opacity: 0.8;
+}
+.particle > svg {
+  display: block;
+  width: 100%;
+  height: calc(var(--s) * 1.3);
+}
+.particles-twinkle .particle {
+  top: var(--y);
+  height: auto;
+}
+.shooting-star {
+  position: absolute;
+  top: 12%;
+  left: 78%;
+  width: 130px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #e9b949, transparent);
+  opacity: 0;
+}
+@media (max-width: 639px) {
+  .particle:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+@keyframes particle-fall {
+  from {
+    transform: translate3d(0, -8%, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 104%, 0);
+  }
+}
+@keyframes particle-sway {
+  from {
+    transform: translate3d(-14px, 0, 0) rotate(calc(var(--turn) * -1));
+  }
+  to {
+    transform: translate3d(14px, 0, 0) rotate(var(--turn));
+  }
+}
+@keyframes lantern-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes scene-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    transform: translate3d(24px, 0, 0);
+  }
+}
+@keyframes shooting-star {
+  0%,
+  90% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(0, 0, 0);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) translate3d(-460px, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .particle {
+    animation: particle-fall var(--d) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .particle > svg {
+    animation: particle-sway var(--sway) ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+  .particles-rise .particle {
+    animation-direction: reverse;
+  }
+  .particles-rise .particle > svg {
+    --turn: 5deg;
+  }
+  .particles-twinkle .particle {
+    animation: scene-twinkle var(--sway) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .particles-twinkle .particle > svg {
+    animation: none;
+  }
+  .scenery-hanging {
+    animation: lantern-sway 4s ease-in-out infinite alternate;
+  }
+  .hang-b,
+  .hang-c {
+    animation-duration: 5s;
+    animation-delay: -2s;
+  }
+  .scenery-branch-top {
+    animation: lantern-sway 9s ease-in-out infinite alternate;
+    animation-timing-function: ease-in-out;
+  }
+  .scenery-cloud {
+    animation: cloud-drift 14s ease-in-out infinite alternate;
+  }
+  .cloud-b {
+    animation-duration: 19s;
+    animation-direction: alternate-reverse;
+  }
+  .scenery .twinkle {
+    animation: scene-twinkle 3.4s ease-in-out infinite;
+  }
+  .shooting-star {
+    animation: shooting-star 13s ease-in infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .particles {
+    display: none;
+  }
+}
+
+/* The small pictures in the admin. Sizes above follow the window, not the card. */
+.scene-preview .bubbles {
+  --rise: 280px;
+}
+.scene-preview .scenery-ground {
+  height: 84px;
+}
+.scene-preview .scenery-top {
+  height: 30px;
+}
+.scene-preview .scenery-branch {
+  width: 150px;
+}
+.scene-preview .scenery-branch-bottom {
+  width: 110px;
+}
+.scene-preview .scenery-hanging {
+  width: 24px;
+}
+.scene-preview .hang-a {
+  right: 58%;
+}
+.scene-preview .hang-b,
+.scene-preview .hang-c {
+  right: 72%;
+  width: 18px;
+}
+.scene-preview .scenery-moon {
+  width: 84px;
+}
+.scene-preview .scenery-cloud {
+  top: 54px;
+  width: 52px;
+}
+.scene-preview .cloud-b {
+  top: 24px;
+  width: 38px;
+}
+.scene-preview .scenery-dipper {
+  width: 90px;
+}
+.scene-preview .particle {
+  width: calc(var(--s) * 0.7);
+}

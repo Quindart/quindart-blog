@@ -7,7 +7,7 @@ import { useParams } from "next/navigation";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import useBlog from "@/hooks/useBlog";
-import Bubbles from "@/components/ui/motion/Bubbles";
+import Backdrop from "@/components/ui/scene/Backdrop";
 import Wave from "@/components/ui/motion/Wave";
 import { siteConfig } from "@/lib/site";
 
@@ -57,7 +57,7 @@ export default function BlogDetail() {
 
       <header className="relative isolate overflow-hidden bg-gradient-to-b from-white to-neutral-100 pb-28 pt-12 sm:pb-36 sm:pt-16">
         <div className="grid-backdrop pointer-events-none absolute inset-0 -z-10" />
-        <Bubbles className="-z-10" />
+        <Backdrop wave className="-z-10" />
         <div className="mx-auto max-w-3xl px-5 sm:px-8 lg:max-w-4xl xl:max-w-5xl">
           <Link
             href="/blog"

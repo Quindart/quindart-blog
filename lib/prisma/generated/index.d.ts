@@ -7324,18 +7324,21 @@ export namespace Prisma {
   export type SiteSettingMinAggregateOutputType = {
     id: number | null
     theme: string | null
+    scene: string | null
     updatedAt: Date | null
   }
 
   export type SiteSettingMaxAggregateOutputType = {
     id: number | null
     theme: string | null
+    scene: string | null
     updatedAt: Date | null
   }
 
   export type SiteSettingCountAggregateOutputType = {
     id: number
     theme: number
+    scene: number
     updatedAt: number
     _all: number
   }
@@ -7352,18 +7355,21 @@ export namespace Prisma {
   export type SiteSettingMinAggregateInputType = {
     id?: true
     theme?: true
+    scene?: true
     updatedAt?: true
   }
 
   export type SiteSettingMaxAggregateInputType = {
     id?: true
     theme?: true
+    scene?: true
     updatedAt?: true
   }
 
   export type SiteSettingCountAggregateInputType = {
     id?: true
     theme?: true
+    scene?: true
     updatedAt?: true
     _all?: true
   }
@@ -7457,6 +7463,7 @@ export namespace Prisma {
   export type SiteSettingGroupByOutputType = {
     id: number
     theme: string
+    scene: string
     updatedAt: Date
     _count: SiteSettingCountAggregateOutputType | null
     _avg: SiteSettingAvgAggregateOutputType | null
@@ -7482,28 +7489,32 @@ export namespace Prisma {
   export type SiteSettingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     theme?: boolean
+    scene?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["siteSetting"]>
 
   export type SiteSettingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     theme?: boolean
+    scene?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["siteSetting"]>
 
   export type SiteSettingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     theme?: boolean
+    scene?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["siteSetting"]>
 
   export type SiteSettingSelectScalar = {
     id?: boolean
     theme?: boolean
+    scene?: boolean
     updatedAt?: boolean
   }
 
-  export type SiteSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "theme" | "updatedAt", ExtArgs["result"]["siteSetting"]>
+  export type SiteSettingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "theme" | "scene" | "updatedAt", ExtArgs["result"]["siteSetting"]>
 
   export type $SiteSettingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "SiteSetting"
@@ -7511,6 +7522,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       theme: string
+      scene: string
       updatedAt: Date
     }, ExtArgs["result"]["siteSetting"]>
     composites: {}
@@ -7937,6 +7949,7 @@ export namespace Prisma {
   interface SiteSettingFieldRefs {
     readonly id: FieldRef<"SiteSetting", 'Int'>
     readonly theme: FieldRef<"SiteSetting", 'String'>
+    readonly scene: FieldRef<"SiteSetting", 'String'>
     readonly updatedAt: FieldRef<"SiteSetting", 'DateTime'>
   }
     
@@ -8392,6 +8405,7 @@ export namespace Prisma {
   export const SiteSettingScalarFieldEnum: {
     id: 'id',
     theme: 'theme',
+    scene: 'scene',
     updatedAt: 'updatedAt'
   };
 
@@ -8878,12 +8892,14 @@ export namespace Prisma {
     NOT?: SiteSettingWhereInput | SiteSettingWhereInput[]
     id?: IntFilter<"SiteSetting"> | number
     theme?: StringFilter<"SiteSetting"> | string
+    scene?: StringFilter<"SiteSetting"> | string
     updatedAt?: DateTimeFilter<"SiteSetting"> | Date | string
   }
 
   export type SiteSettingOrderByWithRelationInput = {
     id?: SortOrder
     theme?: SortOrder
+    scene?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -8893,12 +8909,14 @@ export namespace Prisma {
     OR?: SiteSettingWhereInput[]
     NOT?: SiteSettingWhereInput | SiteSettingWhereInput[]
     theme?: StringFilter<"SiteSetting"> | string
+    scene?: StringFilter<"SiteSetting"> | string
     updatedAt?: DateTimeFilter<"SiteSetting"> | Date | string
   }, "id">
 
   export type SiteSettingOrderByWithAggregationInput = {
     id?: SortOrder
     theme?: SortOrder
+    scene?: SortOrder
     updatedAt?: SortOrder
     _count?: SiteSettingCountOrderByAggregateInput
     _avg?: SiteSettingAvgOrderByAggregateInput
@@ -8913,6 +8931,7 @@ export namespace Prisma {
     NOT?: SiteSettingScalarWhereWithAggregatesInput | SiteSettingScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"SiteSetting"> | number
     theme?: StringWithAggregatesFilter<"SiteSetting"> | string
+    scene?: StringWithAggregatesFilter<"SiteSetting"> | string
     updatedAt?: DateTimeWithAggregatesFilter<"SiteSetting"> | Date | string
   }
 
@@ -9314,42 +9333,49 @@ export namespace Prisma {
   export type SiteSettingCreateInput = {
     id?: number
     theme?: string
+    scene?: string
     updatedAt?: Date | string
   }
 
   export type SiteSettingUncheckedCreateInput = {
     id?: number
     theme?: string
+    scene?: string
     updatedAt?: Date | string
   }
 
   export type SiteSettingUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     theme?: StringFieldUpdateOperationsInput | string
+    scene?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SiteSettingUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     theme?: StringFieldUpdateOperationsInput | string
+    scene?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SiteSettingCreateManyInput = {
     id?: number
     theme?: string
+    scene?: string
     updatedAt?: Date | string
   }
 
   export type SiteSettingUpdateManyMutationInput = {
     id?: IntFieldUpdateOperationsInput | number
     theme?: StringFieldUpdateOperationsInput | string
+    scene?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SiteSettingUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     theme?: StringFieldUpdateOperationsInput | string
+    scene?: StringFieldUpdateOperationsInput | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9773,6 +9799,7 @@ export namespace Prisma {
   export type SiteSettingCountOrderByAggregateInput = {
     id?: SortOrder
     theme?: SortOrder
+    scene?: SortOrder
     updatedAt?: SortOrder
   }
 
@@ -9783,12 +9810,14 @@ export namespace Prisma {
   export type SiteSettingMaxOrderByAggregateInput = {
     id?: SortOrder
     theme?: SortOrder
+    scene?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type SiteSettingMinOrderByAggregateInput = {
     id?: SortOrder
     theme?: SortOrder
+    scene?: SortOrder
     updatedAt?: SortOrder
   }
 
