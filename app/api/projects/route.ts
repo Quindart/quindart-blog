@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { jsonError, unauthorized, writeError } from '@/lib/api-errors';
+import { currentUser, isSignedIn } from '@/lib/auth';
+import { parseProject } from '@/lib/content-input';
 import { projectService } from '@/lib/services/project.service';
 
 export async function GET(request: NextRequest) {
@@ -21,74 +24,46 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// Xử lý POST: Tạo dự án mới
 export async function POST(request: NextRequest) {
+    const user = await currentUser();
+    if (!user) return unauthorized();
+
+    const { data, error } = parseProject(await request.json().catch(() => null));
+    if (error !== undefined) return jsonError(error, 400);
+
     try {
-        const body = await request.json();
-        const { title, slug, description, images, links, authorId, categoryId, seo } = body;
-
-        // Kiểm tra các trường bắt buộc
-        if (!title || !slug || !description || !authorId) {
-            return NextResponse.json(
-                { error: 'Thiếu các trường bắt buộc: title, slug, description, authorId' },
-                { status: 400 }
-            );
-        }
-
-        const project = await projectService.createProject({
-            title,
-            slug,
-            description,
-            images,
-            links,
-            authorId: Number(authorId),
-            categoryId: categoryId ? Number(categoryId) : undefined,
-            seo,
-        });
-
-        return NextResponse.json(project, { status: 201 });
+        return NextResponse.json(await projectService.createProject(data, user.id), { status: 201 });
     } catch (error) {
-        return NextResponse.json({ error: 'Lỗi khi tạo dự án' }, { status: 500 });
+        return writeError(error, 'project');
     }
 }
 
 export async function PUT(request: NextRequest) {
+    if (!isSignedIn()) return unauthorized();
+
+    const body = await request.json().catch(() => null);
+    const id = Number(body?.id);
+    if (!Number.isInteger(id)) return jsonError('Missing project id', 400);
+    const { data, error } = parseProject(body);
+    if (error !== undefined) return jsonError(error, 400);
+
     try {
-        const body = await request.json();
-        const { id, title, slug, description, images, links, categoryId, seo } = body;
-
-        if (!id) {
-            return NextResponse.json({ error: 'Thiếu ID dự án' }, { status: 400 });
-        }
-
-        const project = await projectService.updateProject(Number(id), {
-            title,
-            slug,
-            description,
-            images,
-            links,
-            categoryId: categoryId ? Number(categoryId) : undefined,
-            seo,
-        });
-
-        return NextResponse.json(project);
+        return NextResponse.json(await projectService.updateProject(id, data));
     } catch (error) {
-        return NextResponse.json({ error: 'Lỗi khi cập nhật dự án' }, { status: 500 });
+        return writeError(error, 'project');
     }
 }
 
 export async function DELETE(request: NextRequest) {
+    if (!isSignedIn()) return unauthorized();
+
+    const id = Number(request.nextUrl.searchParams.get('id') || NaN);
+    if (!Number.isInteger(id)) return jsonError('Missing project id', 400);
+
     try {
-        const { searchParams } = new URL(request.url);
-        const id = searchParams.get('id');
-
-        if (!id) {
-            return NextResponse.json({ error: 'Thiếu ID dự án' }, { status: 400 });
-        }
-
-        const project = await projectService.deleteProject(Number(id));
-        return NextResponse.json({ message: 'Xóa dự án thành công', project });
+        await projectService.deleteProject(id);
+        return NextResponse.json({ message: 'Project deleted' });
     } catch (error) {
-        return NextResponse.json({ error: 'Lỗi khi xóa dự án' }, { status: 500 });
+        return writeError(error, 'project');
     }
 }

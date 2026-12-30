@@ -1,142 +1,66 @@
-import { Post } from '../prisma/generated';
+import type { PostInput } from '../content-input';
+import type { Prisma } from '../prisma/generated';
 import { prisma } from '../prisma/prisma';
+import { connectCategory } from './category.service';
+import { publicAuthor } from './user.service';
+
+const include = {
+    seo: true,
+    author: publicAuthor,
+    category: true,
+} satisfies Prisma.PostInclude;
+
+export type PostDetail = Prisma.PostGetPayload<{ include: typeof include }>;
 
 export class BlogService {
-    async createPost(data: {
-        title: string;
-        slug: string;
-        content: string;
-        excerpt?: string;
-        featuredImage?: string;
-        status?: string;
-        authorId: number;
-        categoryId?: number;
-        seo?: {
-            metaTitle: string;
-            metaDescription: string;
-            keywords: string[];
-            canonicalUrl?: string;
-        };
-    }): Promise<Post> {
+    async createPost({ seo, category, ...post }: PostInput, authorId: number): Promise<PostDetail> {
         return prisma.post.create({
             data: {
-                title: data.title,
-                slug: data.slug,
-                content: data.content,
-                excerpt: data.excerpt,
-                featuredImage: data.featuredImage,
-                status: data.status || 'draft',
-                authorId: data.authorId,
-                categoryId: data.categoryId,
-                seo: data.seo
-                    ? {
-                        create: {
-                            metaTitle: data.seo.metaTitle,
-                            metaDescription: data.seo.metaDescription,
-                            keywords: data.seo.keywords,
-                            canonicalUrl: data.seo.canonicalUrl,
-                        },
-                    }
-                    : undefined,
+                ...post,
+                author: { connect: { id: authorId } },
+                category: category ? connectCategory(category) : undefined,
+                seo: { create: seo },
             },
-            include: {
-                seo: true,
-                author: true,
-                category: true,
-            },
+            include,
         });
     }
 
-    // Lấy tất cả bài viết
-    async getAllPosts(): Promise<Post[]> {
+    // Lấy tất cả bài viết, mới nhất trước, kể cả bản nháp nếu includeDrafts
+    async getAllPosts({ includeDrafts = false } = {}): Promise<PostDetail[]> {
         return prisma.post.findMany({
-            include: {
-                seo: true,
-                author: true,
-                category: true,
-            },
+            where: includeDrafts ? undefined : { status: 'published' },
+            orderBy: { createdAt: 'desc' },
+            include,
         });
     }
 
-    // Lấy bài viết theo slug
-    async getPostBySlug(slug: string): Promise<Post | null> {
+    // Lấy bài viết theo slug, kể cả bản nháp nếu includeDrafts
+    async getPostBySlug(slug: string, { includeDrafts = false } = {}): Promise<PostDetail | null> {
         return prisma.post.findUnique({
-            where: { slug },
-            include: {
-                seo: true,
-                author: true,
-                category: true,
-            },
-        });
-    }
-
-    // Lấy bài viết theo id
-    async getPostById(id: number): Promise<Post | null> {
-        return prisma.post.findUnique({
-            where: { id },
-            include: {
-                seo: true,
-                author: true,
-                category: true,
-            },
+            where: { slug, status: includeDrafts ? undefined : 'published' },
+            include,
         });
     }
 
     // Cập nhật bài viết
-    async updatePost(
-        id: number,
-        data: {
-            title?: string;
-            slug?: string;
-            content?: string;
-            excerpt?: string;
-            featuredImage?: string;
-            status?: string;
-            categoryId?: number;
-            seo?: {
-                metaTitle?: string;
-                metaDescription?: string;
-                keywords?: string[];
-                canonicalUrl?: string;
-            };
-        }
-    ): Promise<Post> {
+    async updatePost(slug: string, { seo, category, ...post }: PostInput): Promise<PostDetail> {
         return prisma.post.update({
-            where: { id },
+            where: { slug },
             data: {
-                title: data.title,
-                slug: data.slug,
-                content: data.content,
-                excerpt: data.excerpt,
-                featuredImage: data.featuredImage,
-                status: data.status,
-                categoryId: data.categoryId,
-                seo: data.seo
-                    ? {
-                        update: {
-                            metaTitle: data.seo.metaTitle,
-                            metaDescription: data.seo.metaDescription,
-                            keywords: data.seo.keywords,
-                            canonicalUrl: data.seo.canonicalUrl,
-                        },
-                    }
-                    : undefined,
+                ...post,
+                category: category ? connectCategory(category) : { disconnect: true },
+                seo: { upsert: { create: seo, update: seo } },
             },
-            include: {
-                seo: true,
-                author: true,
-                category: true,
-            },
+            include,
         });
     }
 
-    async deletePost(id: number): Promise<Post> {
-        return prisma.post.delete({
-            where: { id },
-            include: {
-                seo: true,
-            },
-        });
+    async deletePost(slug: string): Promise<void> {
+        // The database would keep the SEO row and only clear its postId.
+        await prisma.$transaction([
+            prisma.sEO.deleteMany({ where: { post: { slug } } }),
+            prisma.post.delete({ where: { slug } }),
+        ]);
     }
 }
 

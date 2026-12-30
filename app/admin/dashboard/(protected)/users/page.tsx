@@ -1,32 +1,70 @@
-"use client";
-import React, { useEffect, useState } from 'react';
+import type { Metadata } from "next";
+import PageHeader from "@/components/admin/PageHeader";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { requireAdminPage } from "@/lib/auth";
+import { formatDate } from "@/lib/format";
+import { getAllUsers } from "@/lib/services/user.service";
 
-export default function UsersAdminPage() {
-  const [users, setUsers] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export const metadata: Metadata = { title: "Users" };
 
-  useEffect(() => {
-    async function load() {
-      const res = await fetch('/api/users', { credentials: 'same-origin' });
-      const data = await res.json();
-      setUsers(data || []);
-      setLoading(false);
-    }
-    load();
-  }, []);
-
+export default async function UsersPage() {
+  const me = await requireAdminPage();
+  const users = await getAllUsers();
   return (
-    <div>
-      <h1 className="text-2xl mb-4">Users</h1>
-      {loading ? (
-        <div>Loading...</div>
-      ) : (
-        <ul className="space-y-2">
-          {users.map((u) => (
-            <li key={u.id} className="p-3 bg-white rounded shadow-sm">{u.name} — {u.email}</li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <>
+      <PageHeader
+        title="Users"
+        description="Everyone here can sign in and change the site."
+      />
+      <Card className="overflow-hidden rounded-2xl shadow-none">
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              <TableHead>User</TableHead>
+              <TableHead className="hidden sm:table-cell">Joined</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {users.map((user) => (
+              <TableRow key={user.id}>
+                <TableCell>
+                  <div className="flex items-center gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-10 shrink-0 place-items-center rounded-full bg-muted font-semibold"
+                    >
+                      {(user.name || user.email).charAt(0).toUpperCase()}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="flex items-center gap-2 font-medium">
+                        {user.name}
+                        {user.id === me.id && (
+                          <Badge variant="outline">You</Badge>
+                        )}
+                      </span>
+                      <span className="block break-all text-muted-foreground">
+                        {user.email}
+                      </span>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell className="hidden tabular-nums text-muted-foreground sm:table-cell">
+                  {formatDate(user.createdAt)}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Card>
+    </>
   );
 }

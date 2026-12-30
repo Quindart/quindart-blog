@@ -1,32 +1,29 @@
-"use client";
-import React, { useEffect, useState } from 'react';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Plus } from "lucide-react";
+import ContentTable from "@/components/admin/ContentTable";
+import PageHeader from "@/components/admin/PageHeader";
+import { Button } from "@/components/ui/button";
+import { postRow } from "@/lib/admin-rows";
+import { requireAdminPage } from "@/lib/auth";
+import { blogService } from "@/lib/services/blog.service";
 
-export default function PostsAdminPage() {
-  const [posts, setPosts] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+export const metadata: Metadata = { title: "Posts" };
 
-  useEffect(() => {
-    async function load() {
-      const res = await fetch('/api/blogs', { credentials: 'same-origin' });
-      const data = await res.json();
-      setPosts(data || []);
-      setLoading(false);
-    }
-    load();
-  }, []);
-
+export default async function PostsPage() {
+  await requireAdminPage();
+  const posts = await blogService.getAllPosts({ includeDrafts: true });
+  const newHref = "/admin/dashboard/posts/new";
   return (
-    <div>
-      <h1 className="text-2xl mb-4">Posts</h1>
-      {loading ? (
-        <div>Loading...</div>
-      ) : (
-        <ul className="space-y-2">
-          {posts.map((p) => (
-            <li key={p.id} className="p-3 bg-white rounded shadow-sm">{p.title}</li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <>
+      <PageHeader title="Posts" description="Everything written for the blog.">
+        <Button asChild>
+          <Link href={newHref}>
+            <Plus aria-hidden="true" /> New post
+          </Link>
+        </Button>
+      </PageHeader>
+      <ContentTable kind="post" rows={posts.map(postRow)} newHref={newHref} />
+    </>
   );
 }

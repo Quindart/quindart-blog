@@ -128,10 +128,6 @@ const config: Config = {
           "5": "hsl(var(--chart-5))",
         },
       },
-      backgroundImage: {
-        secondary:
-          "linear-gradient(to right, #0a0a0a 0%, #525252 51%, #0a0a0a 100%)",
-      },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.22, 1, 0.36, 1)",
       },
