@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useBlog from "@/hooks/useBlog";
 import { cn } from "@/lib/utils";
 import type { Post } from "@/types/Blog";
@@ -19,6 +19,16 @@ const formatDate = (value?: string) => {
   });
 };
 
+const coverImage = (post: Post) => ({
+  src: post.featuredImage || "/assets/blogs/default.webp",
+  className: cn(
+    "object-cover transition duration-500 ease-out-expo group-hover:scale-105",
+    post.featuredImage
+      ? "grayscale-[40%] group-hover:grayscale-0"
+      : "ink-image",
+  ),
+});
+
 function PostRow({ post, index }: { post: Post; index: number }) {
   const date = formatDate(post.createdAt);
   return (
@@ -31,11 +41,10 @@ function PostRow({ post, index }: { post: Post; index: number }) {
       </span>
       <span className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-neutral-200">
         <Image
-          src={post.featuredImage || "/assets/blogs/default.webp"}
+          {...coverImage(post)}
           alt=""
           fill
           sizes="(max-width: 640px) 88px, 144px"
-          className="object-cover grayscale-[40%] transition duration-500 ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
         />
       </span>
       <div className="min-w-0">
@@ -76,11 +85,10 @@ function PostCard({ post }: { post: Post }) {
     >
       <span className="shine relative block aspect-[16/10] overflow-hidden bg-neutral-100">
         <Image
-          src={post.featuredImage || "/assets/blogs/default.webp"}
+          {...coverImage(post)}
           alt=""
           fill
           sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 400px"
-          className="object-cover grayscale-[40%] transition duration-500 ease-out-expo group-hover:scale-105 group-hover:grayscale-0"
         />
       </span>
       <div className="flex flex-1 flex-col p-6">
@@ -125,6 +133,13 @@ export default function Writing({ all = false }: { all?: boolean }) {
   const [page, setPage] = useState(1);
   const posts = publishedPosts.slice((page - 1) * pageSize, page * pageSize);
 
+  const list = useRef<HTMLDivElement>(null);
+  // The pager sits below the posts, so bring the start of the new page into view.
+  const goToPage = (next: number) => {
+    setPage(next);
+    list.current?.scrollIntoView({ block: "start" });
+  };
+
   useEffect(() => {
     if (page > pageCount) setPage(pageCount);
   }, [page, pageCount]);
@@ -166,7 +181,7 @@ export default function Writing({ all = false }: { all?: boolean }) {
     );
 
   return (
-    <div>
+    <div ref={list} className="scroll-mt-24">
       {all ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
@@ -191,7 +206,7 @@ export default function Writing({ all = false }: { all?: boolean }) {
         >
           <button
             type="button"
-            onClick={() => setPage((current) => Math.max(1, current - 1))}
+            onClick={() => goToPage(page - 1)}
             disabled={page === 1}
             className={pagerButton}
           >
@@ -203,7 +218,7 @@ export default function Writing({ all = false }: { all?: boolean }) {
                 <button
                   key={pageNumber}
                   type="button"
-                  onClick={() => setPage(pageNumber)}
+                  onClick={() => goToPage(pageNumber)}
                   aria-label={`Đến trang ${pageNumber}`}
                   aria-current={page === pageNumber ? "page" : undefined}
                   className={cn(
@@ -220,9 +235,7 @@ export default function Writing({ all = false }: { all?: boolean }) {
           </div>
           <button
             type="button"
-            onClick={() =>
-              setPage((current) => Math.min(pageCount, current + 1))
-            }
+            onClick={() => goToPage(page + 1)}
             disabled={page === pageCount}
             className={pagerButton}
           >

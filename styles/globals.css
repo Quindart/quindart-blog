@@ -208,6 +208,7 @@
   [data-theme="midnight"],
   [data-theme="aubergine"] {
     color-scheme: dark;
+    --ink-invert: 1;
     --white: var(--h) calc(var(--sat) * 0.5%) 4%;
     --neutral-50: var(--h) calc(var(--sat) * 0.45%) 7%;
     --neutral-100: var(--h) calc(var(--sat) * 0.4%) 10%;
@@ -307,6 +308,11 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Black line art on a transparent background: turns light on dark themes. */
+  .ink-image {
+    filter: invert(var(--ink-invert, 0));
   }
 
   .eyebrow {
@@ -458,7 +464,7 @@
 
   /* Glass ----------------------------------------------------------- */
   .glass {
-    background: rgba(255, 255, 255, 0.7);
+    background: hsl(var(--white) / 0.7);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
     backdrop-filter: saturate(180%) blur(16px);
   }
