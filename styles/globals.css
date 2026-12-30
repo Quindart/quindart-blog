@@ -677,14 +677,23 @@
     opacity: var(--o, 0.8);
   }
   50% {
-    transform: translate3d(var(--drift, 24px), -55vh, 0) scale(1);
+    transform: translate3d(
+        var(--drift, 24px),
+        calc(var(--rise, 100vh) * -55 / 100),
+        0
+      )
+      scale(1);
   }
   88% {
     opacity: var(--o, 0.8);
   }
   100% {
     opacity: 0;
-    transform: translate3d(calc(var(--drift, 24px) * -0.5), -110vh, 0)
+    transform: translate3d(
+        calc(var(--drift, 24px) * -0.5),
+        calc(var(--rise, 100vh) * -110 / 100),
+        0
+      )
       scale(1.05);
   }
 }

@@ -10,7 +10,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import Reveal from "@/components/ui/motion/Reveal";
-import Bubbles from "@/components/ui/motion/Bubbles";
+import Backdrop from "@/components/ui/scene/Backdrop";
 import Wave from "@/components/ui/motion/Wave";
 import Marquee from "@/components/ui/motion/Marquee";
 import Spotlight from "@/components/ui/motion/Spotlight";
@@ -145,7 +145,7 @@ export default function Portfolio() {
         <div className="spot-dots pointer-events-none absolute inset-0 -z-10" />
         <div className="spot-dots-lit pointer-events-none absolute inset-0 -z-10" />
         <div className="spot-glow pointer-events-none absolute inset-0 -z-10" />
-        <Bubbles tone="light" className="-z-10 opacity-40" />
+        <Backdrop tone="light" wave className="-z-10 opacity-40" />
         <span aria-hidden="true" className="spot-source z-20" />
 
         <div className="container-page relative pt-16 text-center sm:pt-24">
@@ -488,7 +488,7 @@ export default function Portfolio() {
           {/* Focus */}
           <Reveal delay={160}>
             <div className="surface-dark card-lift relative h-full overflow-hidden rounded-[28px] bg-neutral-950 p-7 text-white">
-              <Bubbles tone="light" className="opacity-70" />
+              <Backdrop tone="light" scenery={false} className="opacity-70" />
               <p className="eyebrow relative text-neutral-500">Tập trung</p>
               <ul className="relative mt-6 space-y-3">
                 {capabilities.map(({ icon: Icon, title }) => (
@@ -558,7 +558,7 @@ export default function Portfolio() {
       >
         <Wave flip />
         <div className="grid-backdrop-dark pointer-events-none absolute inset-0 -z-10" />
-        <Bubbles tone="light" className="-z-10 opacity-50" />
+        <Backdrop tone="light" wave top={false} className="-z-10 opacity-50" />
         <div className="container-page grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal className="lg:sticky lg:top-28">
@@ -631,7 +631,7 @@ export default function Portfolio() {
         <div className="surface-dark relative isolate overflow-hidden rounded-[32px] bg-neutral-950 px-6 py-24 text-center text-white sm:rounded-[44px] sm:py-32">
           <div className="grid-backdrop-dark pointer-events-none absolute inset-0 -z-10" />
           <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-80 w-[60rem] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(255,255,255,0.14),transparent_65%)]" />
-          <Bubbles tone="light" className="-z-10" />
+          <Backdrop tone="light" className="-z-10" />
           <Reveal>
             <p className="eyebrow justify-center text-neutral-500">
               Một cuộc trò chuyện có thể là khởi đầu

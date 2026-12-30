@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import PageHero from "@/components/shared/PageHero";
 import Reveal from "@/components/ui/motion/Reveal";
-import Bubbles from "@/components/ui/motion/Bubbles";
+import Backdrop from "@/components/ui/scene/Backdrop";
 
 const DISCORD = "https://discord.gg/rfNQujbZ";
 
@@ -105,7 +105,7 @@ export default function CommunityPage() {
 
       <section className="surface-dark relative isolate overflow-hidden bg-neutral-950 py-24 text-white lg:py-32">
         <div className="grid-backdrop-dark pointer-events-none absolute inset-0 -z-10" />
-        <Bubbles tone="light" className="-z-10 opacity-60" />
+        <Backdrop tone="light" className="-z-10 opacity-60" />
         <div className="container-page">
           <Reveal>
             <p className="eyebrow text-neutral-500">Lĩnh vực hoạt động</p>

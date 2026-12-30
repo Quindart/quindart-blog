@@ -1,4 +1,5 @@
 import "../styles/globals.css";
+import "../styles/scenes.css";
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { ThemeModeScript } from "flowbite-react";
@@ -6,8 +7,14 @@ import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import MainBottomNavigation from "@/components/shared/MainBottomNavigation";
 import PostHogProvider from "@/components/providers/PostHogProvider";
+import SceneOverlay from "@/components/ui/scene/SceneOverlay";
+import SceneProvider from "@/components/ui/scene/SceneProvider";
+import { sceneOn } from "@/lib/scene";
 import { siteConfig } from "@/lib/site";
-import { getSiteTheme } from "@/lib/services/theme.service";
+import { getSiteScene, getSiteTheme } from "@/lib/services/theme.service";
+
+// Static pages are built again every hour, so a holiday scene starts and ends by itself.
+export const revalidate = 3600;
 
 const sans = Inter({
   subsets: ["latin", "vietnamese"],
@@ -81,11 +88,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const theme = await getSiteTheme();
+  const [theme, setting] = await Promise.all([getSiteTheme(), getSiteScene()]);
+  const scene = sceneOn(setting, new Date());
   return (
     <html
       lang="vi"
       data-theme={theme}
+      data-scene={scene}
       className={`${sans.variable} ${display.variable}`}
       suppressHydrationWarning
     >
@@ -100,10 +109,13 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen pb-24 sm:pb-0">
         <PostHogProvider />
-        <Header />
-        {children}
-        <Footer />
-        <MainBottomNavigation />
+        <SceneProvider scene={scene}>
+          <Header />
+          {children}
+          <Footer />
+          <MainBottomNavigation />
+          <SceneOverlay />
+        </SceneProvider>
       </body>
     </html>
   );
