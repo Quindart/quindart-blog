@@ -81,5 +81,7 @@ model SEO {
 model SiteSetting {
   id        Int      @id @default(1)
   theme     String   @default("monochrome")
+  // A scene id from lib/scene.ts, prefixed with "auto:" when holidays take over.
+  scene     String   @default("bubbles")
   updatedAt DateTime @updatedAt
 }
